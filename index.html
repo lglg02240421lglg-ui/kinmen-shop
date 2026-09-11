@@ -2,16 +2,14 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>浯島海風｜金門伴手禮選物</title>
-  <!-- 引入日系文青感字體：思源宋體與無襯線體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
-    /* 🎨 色卡變數 */
     :root {
       --bg-color: #FDF9EE;        /* 暖奶油白底色 */
       --card-bg: #ffffff;
@@ -34,6 +32,7 @@
       line-height: 1.8;
       font-weight: 400;
       letter-spacing: 0.03em;
+      -webkit-tap-highlight-color: transparent;
     }
 
     h1, h2, h3, h4, .logo, .section-title {
@@ -45,10 +44,10 @@
     /* 懸浮購物車按鈕 */
     .floating-cart-btn {
       position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 60px;
-      height: 60px;
+      bottom: 25px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
       background-color: var(--slate-blue);
       color: white;
       border-radius: 50%;
@@ -59,22 +58,19 @@
       cursor: pointer;
       z-index: 99;
       border: 2px solid var(--dusty-pink);
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.2s;
     }
-    .floating-cart-btn:hover {
-      transform: scale(1.08) translateY(-3px);
-      background-color: var(--deep-ink);
-    }
-    .floating-cart-btn i { font-size: 1.4rem; }
+    .floating-cart-btn:active { transform: scale(0.92); }
+    .floating-cart-btn i { font-size: 1.3rem; }
     .floating-cart-count {
       position: absolute;
       top: -3px;
       right: -3px;
       background-color: #c85a4a;
       color: white;
-      font-size: 0.75rem;
-      width: 22px;
-      height: 22px;
+      font-size: 0.72rem;
+      width: 20px;
+      height: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -83,14 +79,14 @@
       font-weight: bold;
     }
 
-    /* 公告與彈窗遮罩 */
+    /* 彈窗遮罩 */
     .notice-popup-overlay {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(43, 51, 51, 0.6);
+      background: rgba(43, 51, 51, 0.65);
       backdrop-filter: blur(4px);
       z-index: 9999;
       display: flex;
@@ -99,6 +95,7 @@
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.3s ease, visibility 0.3s ease;
+      padding: 16px;
     }
     .notice-popup-overlay.active {
       opacity: 1;
@@ -108,9 +105,11 @@
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 34px 28px;
+      padding: 28px 20px;
       max-width: 440px;
-      width: 88%;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.25);
       transform: translateY(15px);
@@ -120,102 +119,93 @@
       transform: translateY(0);
     }
     .notice-popup-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--slate-blue);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
     .notice-popup-content {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--deep-ink);
-      margin-bottom: 26px;
-      line-height: 1.9;
+      margin-bottom: 22px;
+      line-height: 1.8;
     }
     .notice-popup-btn {
       background-color: var(--slate-blue);
       color: #fff;
       border: none;
-      padding: 11px 36px;
+      padding: 11px 30px;
       font-size: 0.9rem;
       border-radius: 30px;
       cursor: pointer;
       letter-spacing: 0.05em;
-      transition: background-color 0.2s;
     }
-    .notice-popup-btn:hover { background-color: var(--deep-ink); }
 
-    /* LINE 驗證彈窗專屬樣式 */
+    /* LINE 驗證彈窗 */
     .line-step-badge {
       display: inline-block;
       background: var(--dusty-pink);
       color: var(--deep-ink);
-      font-size: 0.8rem;
-      padding: 2px 10px;
-      border-radius: 12px;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 10px;
       font-weight: 500;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .line-join-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       background-color: var(--line-green);
       color: white;
       text-decoration: none;
-      padding: 12px 20px;
+      padding: 12px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
-      transition: background-color 0.2s, transform 0.1s;
-    }
-    .line-join-btn:hover {
-      background-color: #05a847;
-      transform: translateY(-1px);
     }
     .already-friend-checkbox {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       cursor: pointer;
-      margin-bottom: 18px;
-      user-select: none;
+      margin-bottom: 16px;
       padding: 6px 10px;
       border-radius: 6px;
       background: #fbf9f2;
+      text-align: left;
     }
     .already-friend-checkbox input {
       accent-color: var(--slate-blue);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
+      width: 18px;
+      height: 18px;
     }
     .line-input-wrap {
       text-align: left;
       background: #faf8f2;
       border: 1px solid var(--border-soft);
-      padding: 16px;
+      padding: 14px;
       border-radius: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     /* 頂部跑馬燈 */
     .marquee-bar {
       background-color: var(--dusty-pink);
       color: var(--deep-ink);
-      padding: 8px 0;
-      font-size: 0.8rem;
+      padding: 6px 0;
+      font-size: 0.78rem;
       overflow: hidden;
       white-space: nowrap;
       border-bottom: 1px solid var(--border-soft);
-      letter-spacing: 0.06em;
       font-weight: 500;
     }
     .marquee-content {
@@ -227,12 +217,11 @@
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-100%, 0, 0); }
     }
-    .marquee-content span { margin-right: 60px; }
+    .marquee-content span { margin-right: 50px; }
 
     /* 導覽列 */
     header {
-      background-color: rgba(253, 249, 238, 0.94);
-      backdrop-filter: blur(8px);
+      background-color: rgba(253, 249, 238, 0.96);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -244,32 +233,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 24px;
+      padding: 12px 18px;
     }
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--deep-ink);
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
     }
-    .logo span { font-size: 0.75rem; color: var(--text-muted); font-family: 'Cinzel', serif; margin-left: 4px; }
+    .logo span { font-size: 0.7rem; color: var(--text-muted); font-family: 'Cinzel', serif; }
     .nav-btn {
       background: none;
       border: 1px solid var(--slate-blue);
-      padding: 7px 16px;
-      font-size: 0.85rem;
+      padding: 6px 12px;
+      font-size: 0.8rem;
       border-radius: 20px;
       color: var(--slate-blue);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
+      gap: 6px;
     }
-    .nav-btn:hover { background: var(--slate-blue); color: #fff; }
     .cart-trigger {
       background: none;
       border: none;
@@ -277,17 +264,17 @@
       color: var(--deep-ink);
       cursor: pointer;
       position: relative;
-      padding: 4px 8px;
+      padding: 4px;
     }
     .cart-count {
       position: absolute;
       top: -2px;
-      right: -2px;
+      right: -4px;
       background-color: var(--slate-blue);
       color: white;
-      font-size: 0.7rem;
-      width: 18px;
-      height: 18px;
+      font-size: 0.68rem;
+      width: 17px;
+      height: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -299,14 +286,14 @@
       position: fixed;
       top: 0;
       left: -320px;
-      width: 290px;
-      height: 100%;
+      width: 280px;
+      height: 100dvh;
       background-color: var(--card-bg); 
       border-right: 1px solid var(--border-soft); 
       color: var(--deep-ink);
       z-index: 200;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 34px 24px;
+      padding: 28px 20px;
       box-shadow: 10px 0 30px rgba(0,0,0,0.06);
     }
     .side-menu.active { transform: translateX(320px); }
@@ -317,15 +304,13 @@
       font-size: 1.3rem;
       float: right;
       cursor: pointer;
-      transition: color 0.2s;
     }
-    .side-menu-close:hover { color: var(--slate-blue); }
     .side-menu h3 {
       color: var(--slate-blue);
-      margin-bottom: 24px;
-      margin-top: 20px;
-      font-size: 1.05rem;
-      padding-bottom: 12px;
+      margin-bottom: 20px;
+      margin-top: 15px;
+      font-size: 1rem;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-soft);
     }
     .side-menu ul { list-style: none; }
@@ -333,50 +318,45 @@
     .side-menu ul li a {
       color: var(--deep-ink);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .side-menu ul li a:hover { background-color: var(--dusty-pink); color: var(--deep-ink); }
+    .side-menu ul li a:hover { background-color: var(--dusty-pink); }
 
     /* 主視覺 */
-    #main-hero-area { display: block; margin-bottom: 20px; }
-    .hero-poster-container { width: 100%; max-width: 1080px; margin: 24px auto 16px auto; padding: 0 20px; }
-    .hero-poster-img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: var(--shadow-sm); }
-    .hero-action-area { display: flex; justify-content: center; padding: 12px 0; }
+    #main-hero-area { display: block; margin-bottom: 16px; }
+    .hero-poster-container { width: 100%; max-width: 1080px; margin: 16px auto 10px auto; padding: 0 16px; }
+    .hero-poster-img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: var(--shadow-sm); }
+    .hero-action-area { display: flex; justify-content: center; padding: 8px 0; }
     .hero-shop-btn {
       background-color: var(--slate-blue);
       color: white;
       border: none;
-      padding: 12px 36px;
-      font-size: 0.95rem;
+      padding: 10px 30px;
+      font-size: 0.9rem;
       border-radius: 25px;
       cursor: pointer;
-      letter-spacing: 0.08em;
-      box-shadow: 0 4px 12px rgba(119, 133, 133, 0.25);
-      transition: all 0.2s;
     }
-    .hero-shop-btn:hover { background-color: var(--deep-ink); transform: translateY(-1px); }
 
     /* 內容容器 */
-    .main-content { max-width: 1160px; margin: 10px auto 60px auto; padding: 0 24px; }
+    .main-content { max-width: 1160px; margin: 10px auto 60px auto; padding: 0 16px; }
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--deep-ink);
-      margin-bottom: 30px;
+      margin-bottom: 22px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .section-title::before {
       content: "";
       display: inline-block;
-      width: 5px;
+      width: 4px;
       height: 1.1em;
       background-color: var(--slate-blue);
       border-radius: 2px;
@@ -385,19 +365,19 @@
       background: #ffffff;
       border: 1px solid var(--border-soft);
       border-left: 4px solid var(--sage-green);
-      border-radius: 10px;
-      padding: 18px 22px;
-      margin-bottom: 40px;
-      font-size: 0.88rem;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 30px;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      line-height: 1.8;
+      line-height: 1.7;
     }
 
     /* 商品卡片與網格 */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 28px;
+      gap: 22px;
     }
     .product-card {
       background: var(--card-bg);
@@ -407,15 +387,9 @@
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
-    }
-    .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--slate-blue);
     }
     .product-img-container {
-      height: 220px;
+      height: 200px;
       background-color: #f7f5ed;
       position: relative;
       overflow: hidden;
@@ -424,40 +398,39 @@
     .product-img { width: 100%; height: 100%; object-fit: cover; }
     .tag {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background-color: rgba(253, 249, 238, 0.95);
       color: var(--deep-ink);
-      font-size: 0.72rem;
-      padding: 3px 10px;
-      border-radius: 12px;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 10px;
       border: 1px solid var(--sage-green);
-      letter-spacing: 0.04em;
     }
     .promo-stamp {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       background-color: var(--dusty-pink);
       color: var(--deep-ink);
-      font-size: 0.72rem;
-      padding: 3px 8px;
+      font-size: 0.7rem;
+      padding: 2px 7px;
       border-radius: 4px;
       font-weight: 500;
     }
-    .product-info { padding: 22px 20px; display: flex; flex-direction: column; flex-grow: 1; }
-    .product-name { font-size: 1.05rem; color: var(--deep-ink); margin-bottom: 8px; line-height: 1.5; }
-    .product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; flex-grow: 1; }
+    .product-info { padding: 18px 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .product-name { font-size: 1rem; color: var(--deep-ink); margin-bottom: 6px; line-height: 1.4; }
+    .product-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; flex-grow: 1; }
     .product-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: auto;
-      padding-top: 16px;
+      padding-top: 12px;
       border-top: 1px dashed var(--border-soft);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .product-price { font-size: 1.2rem; color: var(--slate-blue); font-weight: 600; }
+    .product-price { font-size: 1.15rem; color: var(--slate-blue); font-weight: 600; }
 
     /* 馬家麵線跨欄卡片 */
     .majia-big-card {
@@ -478,7 +451,7 @@
     }
 
     /* 表單與控制項 */
-    .spec-label { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; display: block; }
+    .spec-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; display: block; }
     .spec-select, .checkout-input, .checkout-textarea, .checkout-form-group select {
       width: 100%;
       padding: 9px 12px;
@@ -489,10 +462,6 @@
       color: var(--deep-ink);
       background-color: #ffffff;
       outline: none;
-      transition: border-color 0.2s;
-    }
-    .spec-select:focus, .checkout-input:focus, .checkout-textarea:focus, .checkout-form-group select:focus {
-      border-color: var(--slate-blue);
     }
     .spec-select:disabled, .checkout-form-group select:disabled {
       background-color: #f1ede1;
@@ -506,12 +475,12 @@
       border: 1px solid var(--border-soft);
       border-radius: 6px;
       overflow: hidden;
-      width: 104px;
+      width: 100px;
     }
     .qty-btn {
       background: #fdf9ee;
       border: none;
-      width: 32px;
+      width: 30px;
       height: 30px;
       cursor: pointer;
       font-size: 1rem;
@@ -533,7 +502,7 @@
       color: white;
       border: none;
       width: 100%;
-      padding: 11px;
+      padding: 10px;
       border-radius: 6px;
       font-size: 0.9rem;
       cursor: pointer;
@@ -541,64 +510,76 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background-color 0.2s;
     }
-    .add-to-cart-btn:hover { background-color: var(--deep-ink); }
-    .shopee-thumbs { display: flex; gap: 6px; padding: 10px 14px; background: #fdf9ee; border-bottom: 1px solid var(--border-soft); overflow-x: auto; }
-    .shopee-thumb-btn { width: 44px; height: 44px; border: 1px solid var(--border-soft); border-radius: 4px; overflow: hidden; cursor: pointer; padding: 0; background: none; flex-shrink: 0; }
+    .shopee-thumbs { display: flex; gap: 6px; padding: 8px 12px; background: #fdf9ee; border-bottom: 1px solid var(--border-soft); overflow-x: auto; }
+    .shopee-thumb-btn { width: 42px; height: 42px; border: 1px solid var(--border-soft); border-radius: 4px; overflow: hidden; cursor: pointer; padding: 0; background: none; flex-shrink: 0; }
     .shopee-thumb-btn.active { border-color: var(--slate-blue); border-width: 2px; }
     .shopee-thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* 購物車側欄 */
+    /* 購物車側欄 - 手機版重點優化 */
     .cart-sidebar {
       position: fixed;
       top: 0;
-      right: -420px;
-      width: 390px;
-      height: 100vh;
+      right: 0;
+      width: 100%;
+      max-width: 380px;
+      height: 100dvh; /* 適應手機動態瀏覽器工具列 */
       background-color: var(--card-bg);
       border-left: 1px solid var(--border-soft);
       z-index: 200;
+      transform: translateX(100%);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       overflow-y: auto;
-      box-shadow: -10px 0 35px rgba(0,0,0,0.08);
+      -webkit-overflow-scrolling: touch; /* 確保 iOS 平滑滾動 */
+      box-shadow: -10px 0 35px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
     }
-    .cart-sidebar.active { transform: translateX(-420px); }
+    .cart-sidebar.active { transform: translateX(0); }
     .cart-header {
-      padding: 20px 24px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border-soft);
       background-color: #fcfbf7;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .cart-items-container { padding: 22px 24px; }
-    .cart-footer { padding: 22px 24px; border-top: 1px solid var(--border-soft); background-color: #faf7ee; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--border-soft); }
-    .cart-item-info h4 { font-size: 0.92rem; color: var(--deep-ink); margin-bottom: 2px; font-weight: 500; font-family: inherit; }
-    .checkout-form-group { margin-bottom: 14px; }
-    .checkout-form-group label { display: block; font-size: 0.82rem; margin-bottom: 5px; color: var(--deep-ink); }
+    .cart-items-container { padding: 18px 20px; flex-grow: 1; }
+    
+    /* 購物車底部留白，確保滑動至最底層時按鈕不會被擋住 */
+    .cart-footer {
+      padding: 18px 20px 45px 20px; /* 加大下方留白 */
+      border-top: 1px solid var(--border-soft);
+      background-color: #faf7ee;
+    }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-soft); }
+    .cart-item-info h4 { font-size: 0.9rem; color: var(--deep-ink); margin-bottom: 2px; font-weight: 500; }
+    .checkout-form-group { margin-bottom: 12px; }
+    .checkout-form-group label { display: block; font-size: 0.82rem; margin-bottom: 5px; color: var(--deep-ink); font-weight: 500; }
     
     .store-fields-box {
       background: #f4f6f5;
       border: 1px solid var(--sage-green);
       border-radius: 6px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
     .bank-info-box {
       background: #ffffff;
-      padding: 14px;
+      padding: 12px;
       border: 1px dashed var(--slate-blue);
       border-radius: 6px;
-      font-size: 0.82rem;
-      margin-top: 8px;
-      margin-bottom: 14px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      margin-bottom: 12px;
       color: var(--deep-ink);
       line-height: 1.7;
     }
-    .cart-summary-row { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 5px; color: var(--text-muted); }
-    .cart-total { display: flex; justify-content: space-between; padding: 12px 0 4px 0; font-size: 1.15rem; font-weight: 600; border-top: 1px solid var(--border-soft); margin-top: 12px; color: var(--slate-blue); }
+    .cart-summary-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted); }
+    .cart-total { display: flex; justify-content: space-between; padding: 10px 0 2px 0; font-size: 1.1rem; font-weight: 600; border-top: 1px solid var(--border-soft); margin-top: 10px; color: var(--slate-blue); }
     
     .checkout-btn {
       width: 100%;
@@ -608,12 +589,13 @@
       padding: 13px;
       border-radius: 6px;
       font-size: 0.95rem;
+      font-weight: 500;
       cursor: pointer;
-      margin-top: 14px;
+      margin-top: 12px;
       letter-spacing: 0.05em;
-      transition: background-color 0.2s;
+      touch-action: manipulation;
     }
-    .checkout-btn:hover { background-color: var(--deep-ink); }
+    .checkout-btn:active { background-color: var(--deep-ink); }
     .checkout-btn:disabled { background-color: #cfcac0; cursor: not-allowed; }
 
     /* 遮罩 */
@@ -637,8 +619,8 @@
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 40px;
-      margin: 20px auto 40px auto;
+      padding: 26px 18px;
+      margin: 16px auto 30px auto;
       max-width: 780px;
       box-shadow: var(--shadow-sm);
     }
@@ -646,10 +628,10 @@
       display: inline-block;
       background: var(--dusty-pink);
       color: var(--deep-ink);
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 4px;
-      font-size: 0.8rem;
-      margin-bottom: 16px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
       font-weight: 500;
     }
 
@@ -657,9 +639,9 @@
       background-color: var(--deep-ink);
       color: #dfdbd0;
       text-align: center;
-      padding: 45px 20px;
-      margin-top: 80px;
-      font-size: 0.82rem;
+      padding: 35px 16px;
+      margin-top: 60px;
+      font-size: 0.8rem;
       letter-spacing: 0.04em;
     }
 
@@ -675,26 +657,25 @@
     <span class="floating-cart-count" id="floatingCartCount">0</span>
   </div>
 
-  <!-- 🟢 LINE 確認下單專屬彈窗 -->
+  <!-- LINE 確認下單彈窗 -->
   <div class="notice-popup-overlay" id="lineConfirmPopup">
     <div class="notice-popup-box">
       <div class="notice-popup-title">
-        <i class="fab fa-line" style="color: var(--line-green); font-size: 1.6rem;"></i> 訂單送出前確認
+        <i class="fab fa-line" style="color: var(--line-green); font-size: 1.5rem;"></i> 訂單送出前確認
       </div>
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; text-align: left; line-height: 1.7;">
-        親愛的朋友：為確保代購進度能第一時間向您回報，請確認已加入我們的官方 LINE，方便我們在後台核對名單：
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; text-align: left; line-height: 1.6;">
+        親愛的朋友：為確保代購進度能第一時間向您回報，請確認已加入官方 LINE 讓我們在後台能核對您的單據：
       </p>
 
       <!-- 步驟一：LINE 加入好友按鈕 -->
-      <div id="lineJoinSection" style="text-align: left; margin-bottom: 6px;">
+      <div id="lineJoinSection" style="text-align: left; margin-bottom: 4px;">
         <span class="line-step-badge">步驟 1</span>
-        <!-- 🔗 專屬 LINE 官方帳號連結已套用 -->
         <a href="https://lin.ee/9kpW2Wl" target="_blank" class="line-join-btn" id="lineJoinLink">
           <i class="fab fa-line" style="font-size: 1.2rem;"></i> 點我加入 LINE 官方帳號
         </a>
       </div>
 
-      <!-- ✅ 已加入好友核取方塊 -->
+      <!-- 已加入好友核取方塊 -->
       <label class="already-friend-checkbox">
         <input type="checkbox" id="alreadyFriendCheck" onchange="toggleAlreadyFriend()">
         <span>我先前已加入過官方 LINE 好友了</span>
@@ -703,16 +684,16 @@
       <!-- 步驟二：填寫 LINE 暱稱 -->
       <div class="line-input-wrap">
         <span class="line-step-badge">步驟 2</span>
-        <label style="display:block; font-size: 0.85rem; margin-bottom: 6px; font-weight: 500; color: var(--deep-ink);">
+        <label style="display:block; font-size: 0.82rem; margin-bottom: 6px; font-weight: 500; color: var(--deep-ink);">
           請填寫您的 LINE 顯示名稱 / 暱稱：
         </label>
         <input type="text" id="popupLineNameInput" class="checkout-input" placeholder="例如：美美 (方便我們在後台找到您)" oninput="validateLineName()">
-        <p style="font-size: 0.75rem; color: #a39c91; margin-top: 4px;">*必填，輸入完成後即可點擊下方送出</p>
+        <p style="font-size: 0.72rem; color: #a39c91; margin-top: 4px;">*必填，輸入完成後即可點擊下方送出</p>
       </div>
 
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="notice-popup-btn" style="background:#ddd; color:#555; padding:10px 18px;" onclick="closeLinePopup()">返回修改</button>
-        <button type="button" class="notice-popup-btn" id="finalSubmitBtn" style="flex:1; background-color: var(--line-green);" disabled onclick="executeRealSubmit()">正式確認送出代購</button>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="notice-popup-btn" style="background:#e8e4db; color:#555; padding:10px 14px; font-size:0.85rem;" onclick="closeLinePopup()">返回修改</button>
+        <button type="button" class="notice-popup-btn" id="finalSubmitBtn" style="flex:1; background-color: var(--line-green); font-size:0.88rem;" disabled onclick="executeRealSubmit()">正式確認送出代購</button>
       </div>
     </div>
   </div>
@@ -747,7 +728,7 @@
       <li><a onclick="switchPage('cun-de')"><i class="fas fa-leaf" style="color:var(--sage-green);"></i> 存德中藥行專區</a></li>
       <li><a onclick="switchPage('jin-rui-cheng')"><i class="fas fa-cookie" style="color:var(--slate-blue);"></i> 金瑞成貢糖專區</a></li>
       <li><a onclick="switchPage('joan')"><i class="fas fa-drumstick-bite" style="color:var(--slate-blue);"></i> 喬安牧場肉乾專區</a></li>
-      <hr style="margin: 16px 0; border: none; border-top: 1px dashed var(--border-soft);">
+      <hr style="margin: 14px 0; border: none; border-top: 1px dashed var(--border-soft);">
       <li><a onclick="showAboutSection()"><i class="fas fa-store-alt" style="color:var(--slate-blue);"></i> 🌿 關於選物鋪與老店故事</a></li>
     </ul>
   </nav>
@@ -755,12 +736,14 @@
   <!-- 購物車側欄 -->
   <div class="cart-sidebar" id="cartSidebar">
     <div class="cart-header">
-      <h3 style="font-size:1.1rem; color:var(--deep-ink);">🛒 購物隨身車</h3>
+      <h3 style="font-size:1.05rem; color:var(--deep-ink);">🛒 購物隨身車</h3>
       <button class="side-menu-close" id="closeCart" style="float:none; font-size:1.2rem;"><i class="fas fa-times"></i></button>
     </div>
+    
     <div class="cart-items-container" id="cartItems">
-      <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">代購車空空，快去挑選金門好物吧！</p>
+      <p style="color: var(--text-muted); text-align: center; margin-top: 30px;">代購車空空，快去挑選金門好物吧！</p>
     </div>
+
     <div class="cart-footer">
       <form action="https://formspree.io/f/mojbbrdo" method="POST" id="shopeeCheckoutForm">
         <input type="hidden" name="代購總明細" id="hiddenCartDetails">
@@ -799,7 +782,7 @@
 
         <!-- 7-11 門市填寫欄 -->
         <div id="storeAddressBox" class="store-fields-box">
-          <div class="checkout-form-group" style="margin-bottom: 10px;">
+          <div class="checkout-form-group" style="margin-bottom: 8px;">
             <label style="color: var(--slate-blue); font-weight:500;"><i class="fas fa-store"></i> 7-11 門市店名 (必填)：</label>
             <input type="text" name="7-11門市名稱" id="storeNameInput" class="checkout-input" required placeholder="例如：金門金東門市">
           </div>
@@ -827,8 +810,8 @@
           <span style="color: var(--slate-blue); font-weight:500;">👉 若您由 高川鎂 服務：</span><br>
           • 銀行名稱：國泰 (013)<br>
           • 匯款帳號：135500282633<br>
-          <hr style="margin: 8px 0; border: none; border-top: 1px dashed var(--border-soft);">
-          <span style="color: var(--slate-blue); font-size: 0.8rem;">*請務必匯款至負責您訂單之窗口帳戶，以便核對。</span>
+          <hr style="margin: 6px 0; border: none; border-top: 1px dashed var(--border-soft);">
+          <span style="color: var(--slate-blue); font-size: 0.75rem;">*請務必匯款至負責您訂單之窗口帳戶，以便核對。</span>
         </div>
 
         <div class="checkout-form-group" id="cardNumberField">
@@ -841,7 +824,7 @@
           <textarea name="親友許願與備註" class="checkout-textarea" placeholder="想要其他金門好物歡迎在這邊留言，這樣就有機會在下次代購清單內看到它喔！"></textarea>
         </div>
 
-        <div class="cart-summary-row" style="margin-top: 18px;">
+        <div class="cart-summary-row" style="margin-top: 14px;">
           <span>商品小計：</span>
           <span id="cartSubtotalText">NT$ 0</span>
         </div>
@@ -853,6 +836,7 @@
           <span>預計應付總金額：</span>
           <span id="cartTotalText">NT$ 0</span>
         </div>
+        
         <button type="button" class="checkout-btn" id="openLinePopupBtn" disabled onclick="handlePreCheckout()">下一步：確認並加入 LINE</button>
       </form>
     </div>
@@ -912,27 +896,27 @@
     <div id="about-section" class="page-section">
       <div class="about-page-box">
         <div class="about-tag">ISLAND STORY</div>
-        <h3 style="margin-bottom: 16px; color: var(--deep-ink); font-size: 1.3rem;">把金門的海風與時光，細細捎送入日常</h3>
-        <p style="font-size: 0.92rem; color: var(--deep-ink); margin-bottom: 24px; text-align: justify; line-height: 1.9;">
+        <h3 style="margin-bottom: 14px; color: var(--deep-ink); font-size: 1.2rem;">把金門的海風與時光，細細捎送入日常</h3>
+        <p style="font-size: 0.9rem; color: var(--deep-ink); margin-bottom: 20px; text-align: justify; line-height: 1.8;">
           【浯島海風】源自對金門這座島嶼深刻的眷戀。我們穿梭於老街巷弄與石板路之間，為大家挑選最具在地溫度的伴手禮。若有清單之外心儀的名產，歡迎在結帳頁面的許願池留下名字，我們將盡力為您尋訪。
         </p>
-        <div style="font-size: 0.92rem; color: var(--deep-ink); text-align: justify; line-height: 1.9; margin-bottom: 24px;">
-          <h4 style="color:var(--slate-blue); margin-top: 14px;">🍬 名記貢糖｜古法揉作的千層工藝</h4>
+        <div style="font-size: 0.9rem; color: var(--deep-ink); text-align: justify; line-height: 1.8; margin-bottom: 20px;">
+          <h4 style="color:var(--slate-blue); margin-top: 12px;">🍬 名記貢糖｜古法揉作的千層工藝</h4>
           <p>名記貢糖是許多人心中的金門經典伴手禮。堅持遵循傳統工法，從花生研磨、高溫熬煮到反覆揉製，每一步都講究細節。入口香酥不膩、層次豐富，承載著濃濃的金門記憶。</p>
           
-          <h4 style="color:var(--slate-blue); margin-top: 14px;">🍜 馬家麵線｜陽光與海風的交響曲</h4>
+          <h4 style="color:var(--slate-blue); margin-top: 12px;">🍜 馬家麵線｜陽光與海風的交響曲</h4>
           <p>馬家麵線傳承五代手工製麵技藝，利用金門純淨水質、溫暖陽光與料羅灣海風自然風乾。麵線香氣濃郁、口感Q彈，久煮不爛，是許多家庭餐桌上的經典選擇。</p>
           
-          <h4 style="color:var(--slate-blue); margin-top: 14px;">🌿 存德中藥行｜百年淬鍊的香料傳奇</h4>
+          <h4 style="color:var(--slate-blue); margin-top: 12px;">🌿 存德中藥行｜百年淬鍊的香料傳奇</h4>
           <p>創立百餘年的存德中藥行，是許多金門人熟悉的老字號。店內香料皆由老師傅精心調配研磨，胡椒粉與十三香更是深受喜愛。</p>
           
-          <h4 style="color:var(--slate-blue); margin-top: 14px;">🍬 金瑞成貢糖｜烈嶼的酥香記憶</h4>
+          <h4 style="color:var(--slate-blue); margin-top: 12px;">🍬 金瑞成貢糖｜烈嶼的酥香記憶</h4>
           <p>來自小金門烈嶼的金瑞成，以獨特的竹葉香貢糖聞名。除了保留傳統風味，也持續結合在地食材進行創新，讓每一口都能品嚐到烈嶼的特色。</p>
           
-          <h4 style="color:var(--slate-blue); margin-top: 14px;">🥩 喬安牧場｜高粱酒香中的戰地風味</h4>
+          <h4 style="color:var(--slate-blue); margin-top: 12px;">🥩 喬安牧場｜高粱酒香中的戰地風味</h4>
           <p>喬安牧場選用優質牛肉製作肉乾，並加入金門高粱酒入味。經過慢火烘烤後肉質扎實有嚼勁，同時保留淡淡酒香。</p>
         </div>
-        <button onclick="switchPage('home-page')" class="hero-shop-btn" style="padding: 10px 28px; font-size: 0.9rem;">回到推薦選物</button>
+        <button onclick="switchPage('home-page')" class="hero-shop-btn" style="padding: 9px 24px; font-size: 0.85rem;">回到推薦選物</button>
       </div>
     </div>            
 
@@ -965,8 +949,8 @@
 
   <footer>
     <p>© 2026 浯島海風｜金門好物島嶼選品</p>
-    <div style="margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; font-size: 0.8rem; color: #a89f95;">
-      <p style="margin-bottom: 5px;">梁欣 | 電話: 0967-242-917 | 信箱: penny.60732@gmail.com</p>
+    <div style="margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; font-size: 0.78rem; color: #a89f95;">
+      <p style="margin-bottom: 4px;">梁欣 | 電話: 0967-242-917 | 信箱: penny.60732@gmail.com</p>
       <p>高川鎂 | 電話: 0963-529-959 | 信箱: talia960728@gmail.com</p>
     </div>
   </footer>
@@ -1088,18 +1072,18 @@
       }
       container.innerHTML = '<div class="product-card majia-big-card">' +
           '<div class="majia-left-box">' +
-            '<div class="product-img-container" style="height: 320px;"><img src="' + majiaImages[0].url + '" id="main-majia-img" class="product-img" style="object-fit: contain; background: #f7f5ed;"><span class="tag">一包8束 / 360g</span></div>' +
+            '<div class="product-img-container" style="height: 280px;"><img src="' + majiaImages[0].url + '" id="main-majia-img" class="product-img" style="object-fit: contain; background: #f7f5ed;"><span class="tag">一包8束 / 360g</span></div>' +
             '<div class="shopee-thumbs" id="section-majia-thumbs-box">' + thumbsHtml + '</div>' +
           '</div>' +
-          '<div class="product-info" style="justify-content: center; padding: 32px;">' +
-            '<h3 class="product-name" style="font-size: 1.2rem;">【馬家麵線】祖傳五代手工傳統麵線</h3>' +
+          '<div class="product-info" style="justify-content: center; padding: 22px;">' +
+            '<h3 class="product-name" style="font-size: 1.15rem;">【馬家麵線】祖傳五代手工傳統麵線</h3>' +
             '<p class="product-desc">麵線香Q甘醇不鹹。取金門純淨水質與本地日光曝曬風乾，久煮不爛。</p>' +
             '<label class="spec-label">選擇風味與麵條規格：</label>' +
-            '<select id="main-ma-flavor" class="spec-select" style="margin-bottom: 15px;" onchange="handleMajiaFlavorChange(\'main-ma-flavor\', \'main-majia-img\', \'section-majia\')">' +
+            '<select id="main-ma-flavor" class="spec-select" style="margin-bottom: 12px;" onchange="handleMajiaFlavorChange(\'main-ma-flavor\', \'main-majia-img\', \'section-majia\')">' +
               '<optgroup label="經典純白"><option value="原味">經典原味 (細麵)</option><option value="中麵">原味中麵 (適中嚼感)</option><option value="寬麵">原味寬麵 (厚實勁道)</option></optgroup>' +
               '<optgroup label="風土滋味"><option value="山藥">養生山藥</option><option value="番茄">鮮甜番茄</option><option value="蔬菜">田園蔬菜</option><option value="紫地瓜">熟成紫地瓜</option><option value="南瓜">金燦南瓜</option><option value="高粱">島嶼高粱</option></optgroup>' +
             '</select>' +
-            '<div class="product-meta"><span class="product-price" style="font-size: 1.4rem;">NT$ 285</span><div class="qty-control" style="width: 110px;"><button type="button" class="qty-btn" onclick="changeStaticQty(\'main-ma-qty\', -1)">-</button><input type="text" class="qty-input" id="main-ma-qty" value="1" readonly><button type="button" class="qty-btn" onclick="changeStaticQty(\'main-ma-qty\', 1)">+</button></div></div>' +
+            '<div class="product-meta"><span class="product-price" style="font-size: 1.3rem;">NT$ 285</span><div class="qty-control" style="width: 100px;"><button type="button" class="qty-btn" onclick="changeStaticQty(\'main-ma-qty\', -1)">-</button><input type="text" class="qty-input" id="main-ma-qty" value="1" readonly><button type="button" class="qty-btn" onclick="changeStaticQty(\'main-ma-qty\', 1)">+</button></div></div>' +
             '<button type="button" class="add-to-cart-btn" onclick="addMaToCart(\'main-ma-qty\', \'main-ma-flavor\')">加入代購車</button>' +
           '</div></div>';
     }
@@ -1182,7 +1166,7 @@
       if(!cartContainer) return;
 
       if(cart.length === 0) {
-        cartContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">代購車空空的，快去挑選金門好物吧！</p>';
+        cartContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 30px;">代購車空空的，快去挑選金門好物吧！</p>';
         if(document.getElementById('cartSubtotalText')) document.getElementById('cartSubtotalText').innerText = "NT$ 0";
         if(document.getElementById('cartShippingText')) document.getElementById('cartShippingText').innerText = "NT$ 0";
         if(document.getElementById('cartTotalText')) document.getElementById('cartTotalText').innerText = "NT$ 0";
@@ -1194,7 +1178,7 @@
       var html = '';
       for (var j = 0; j < cart.length; j++) {
         var item = cart[j];
-        html += '<div class="cart-item"><div class="cart-item-info"><h4>' + item.name + '</h4><p style="font-size:0.8rem; color:var(--text-muted);">' + item.specDetail + '</p><p style="font-size:0.85rem; color:var(--slate-blue); font-weight:500;">NT$ ' + item.price + ' × ' + item.qty + '</p></div>' +
+        html += '<div class="cart-item"><div class="cart-item-info"><h4>' + item.name + '</h4><p style="font-size:0.78rem; color:var(--text-muted);">' + item.specDetail + '</p><p style="font-size:0.85rem; color:var(--slate-blue); font-weight:500;">NT$ ' + item.price + ' × ' + item.qty + '</p></div>' +
             '<div class="qty-control" style="width:88px;"><button type="button" class="qty-btn" style="height:26px; width:26px;" onclick="updateCartItemQty(' + j + ', -1)">-</button><input type="text" class="qty-input" style="height:26px; width:30px;" value="' + item.qty + '" readonly><button type="button" class="qty-btn" style="height:26px; width:26px;" onclick="updateCartItemQty(' + j + ', 1)">+</button></div></div>';
       }
       cartContainer.innerHTML = html;
@@ -1276,25 +1260,51 @@
       updateGlobalUI();
     }
 
-    // 兩階段結帳驗證邏輯
+    // 兩階段結帳驗證邏輯（手機版防呆提示與聚焦）
     function handlePreCheckout() {
-      if(cart.length === 0) { alert("購物車是空的，請先挑選商品！"); return; }
+      if(cart.length === 0) { 
+        alert("購物車是空的，請先挑選商品！"); 
+        return; 
+      }
       
-      var contact = document.getElementById('serviceContactSelect').value;
-      var name = document.getElementById('buyerNameInput').value.trim();
-      var phone = document.getElementById('buyerPhoneInput').value.trim();
-      var storeName = document.getElementById('storeNameInput').value.trim();
-      var storeAddr = document.getElementById('storeAddressInput').value.trim();
-      var cardNum = document.getElementById('cardNumInput').value.trim();
+      var contactSelect = document.getElementById('serviceContactSelect');
+      var nameInput = document.getElementById('buyerNameInput');
+      var phoneInput = document.getElementById('buyerPhoneInput');
+      var storeNameInput = document.getElementById('storeNameInput');
+      var storeAddrInput = document.getElementById('storeAddressInput');
+      var cardNumInput = document.getElementById('cardNumInput');
 
-      if(!contact) { alert("請選擇服務窗口！"); return; }
-      if(!name) { alert("請填寫您的訂購姓名！"); return; }
-      if(!phone) { alert("請填寫聯絡電話！"); return; }
-      if(!storeName) { alert("請填寫 7-11 門市名稱！"); return; }
-      if(!storeAddr) { alert("請填寫 7-11 門市地址或店號！"); return; }
-      if(!cardNum || cardNum.length < 5) { alert("請填寫轉帳帳號末 5 碼以供對帳！"); return; }
+      if(!contactSelect.value) { 
+        alert("請選擇負責的服務窗口！"); 
+        contactSelect.focus();
+        return; 
+      }
+      if(!nameInput.value.trim()) { 
+        alert("請填寫您的訂購姓名！"); 
+        nameInput.focus();
+        return; 
+      }
+      if(!phoneInput.value.trim()) { 
+        alert("請填寫聯絡電話！"); 
+        phoneInput.focus();
+        return; 
+      }
+      if(!storeNameInput.value.trim()) { 
+        alert("請填寫 7-11 門市名稱！"); 
+        storeNameInput.focus();
+        return; 
+      }
+      if(!storeAddrInput.value.trim()) { 
+        alert("請填寫 7-11 門市地址或店號！"); 
+        storeAddrInput.focus();
+        return; 
+      }
+      if(!cardNumInput.value.trim() || cardNumInput.value.trim().length < 5) { 
+        alert("請填寫轉帳帳號末 5 碼以供對帳！"); 
+        cardNumInput.focus();
+        return; 
+      }
 
-      // 檢查是否已填寫過 LINE 暱稱
       validateLineName();
       document.getElementById('lineConfirmPopup').classList.add('active');
     }
@@ -1303,14 +1313,13 @@
       document.getElementById('lineConfirmPopup').classList.remove('active');
     }
 
-    // 切換「已加入好友」選項
     function toggleAlreadyFriend() {
       var isChecked = document.getElementById('alreadyFriendCheck').checked;
       var joinSection = document.getElementById('lineJoinSection');
       var hiddenField = document.getElementById('hiddenAlreadyFriend');
       
       if(isChecked) {
-        joinSection.style.opacity = '0.4';
+        joinSection.style.opacity = '0.35';
         joinSection.style.pointerEvents = 'none';
         hiddenField.value = "是 (先前已加)";
       } else {
@@ -1321,14 +1330,12 @@
       validateLineName();
     }
 
-    // 驗證 LINE 暱稱輸入
     function validateLineName() {
       var val = document.getElementById('popupLineNameInput').value.trim();
       var finalBtn = document.getElementById('finalSubmitBtn');
       finalBtn.disabled = (val.length === 0);
     }
 
-    // 真正執行送出至 Formspree
     function executeRealSubmit() {
       var lineName = document.getElementById('popupLineNameInput').value.trim();
       if(!lineName) {
@@ -1372,7 +1379,11 @@
       }
 
       closeCart.onclick = function() { cartSidebar.classList.remove('active'); overlay.classList.remove('active'); };
-      overlay.onclick = function() { sideMenu.classList.remove('active'); cartSidebar.classList.remove('active'); overlay.classList.remove('active'); };
+      overlay.onclick = function() { 
+        sideMenu.classList.remove('active'); 
+        cartSidebar.classList.remove('active'); 
+        overlay.classList.remove('active'); 
+      };
       
       var sideLinks = document.querySelectorAll('.side-menu ul li a');
       for (var i = 0; i < sideLinks.length; i++) {
