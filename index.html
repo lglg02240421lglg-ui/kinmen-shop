@@ -1,1412 +1,459 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>浯島海風｜金門伴手禮選物</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <style>
-    :root {
-      --bg-color: #FDF9EE;        /* 暖奶油白底色 */
-      --card-bg: #ffffff;
-      --sage-green: #C1C2A7;      /* 鼠尾草灰綠 */
-      --slate-blue: #778585;      /* 石板煙灰藍 */
-      --dusty-pink: #EBD6CE;      /* 奶杏粉陶 */
-      --deep-ink: #2b3333;        /* 濃縮墨綠黑 */
-      --text-muted: #6e7674;
-      --border-soft: #e2ddd0;
-      --shadow-sm: 0 4px 14px rgba(119, 133, 133, 0.08);
-      --shadow-md: 0 10px 24px rgba(119, 133, 133, 0.15);
-      --line-green: #06c755;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浯島海風｜金門伴手禮選物</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg-color:#FDF9EE;--card-bg:#fff;--sage-green:#C1C2A7;--slate-blue:#778585;--dusty-pink:#EBD6CE;--deep-ink:#2b3333;--text-muted:#6e7674;--border-soft:#e2ddd0;--shadow-sm:0 4px 14px rgba(119,133,133,.08);--line-green:#06c755}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-color);color:var(--deep-ink);line-height:1.8;letter-spacing:.03em;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,.section-title{font-family:'Noto Serif TC',serif;letter-spacing:.08em;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--slate-blue);outline-offset:2px}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--deep-ink);
-      line-height: 1.8;
-      font-weight: 400;
-      letter-spacing: 0.03em;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* 提示小視窗 toast */
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-90px);background:var(--deep-ink);color:#fff;padding:10px 20px;border-radius:30px;font-size:.88rem;z-index:10000;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.16,1,.3,1);pointer-events:none}
+#toast.show{transform:translate(-50%,0)}
 
-    h1, h2, h3, h4, .logo, .section-title {
-      font-family: 'Noto Serif TC', serif;
-      letter-spacing: 0.08em;
-      font-weight: 600;
-    }
+/* 購物車按鈕 */
+.floating-cart-btn{position:fixed;bottom:25px;right:20px;width:56px;height:56px;background:var(--slate-blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 25px rgba(119,133,133,.4);cursor:pointer;z-index:99;border:2px solid var(--dusty-pink)}
+.floating-cart-btn i{font-size:1.3rem}
+.floating-cart-count{position:absolute;top:-3px;right:-3px;background:#c85a4a;color:#fff;font-size:.72rem;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid #fff;font-weight:700}
+.bump{animation:bump .5s ease}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.28) rotate(-8deg)}60%{transform:scale(.94) rotate(5deg)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.bump{animation:none}.marquee-content{animation:none}}
 
-    /* 懸浮購物車按鈕 */
-    .floating-cart-btn {
-      position: fixed;
-      bottom: 25px;
-      right: 20px;
-      width: 56px;
-      height: 56px;
-      background-color: var(--slate-blue);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 25px rgba(119, 133, 133, 0.4);
-      cursor: pointer;
-      z-index: 99;
-      border: 2px solid var(--dusty-pink);
-      transition: transform 0.2s;
-    }
-    .floating-cart-btn:active { transform: scale(0.92); }
-    .floating-cart-btn i { font-size: 1.3rem; }
-    .floating-cart-count {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      background-color: #c85a4a;
-      color: white;
-      font-size: 0.72rem;
-      width: 20px;
-      height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      font-weight: bold;
-    }
+/* 彈窗 */
+.notice-popup-overlay{position:fixed;inset:0;background:rgba(43,51,51,.65);backdrop-filter:blur(4px);z-index:9999;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;padding:16px}
+.notice-popup-overlay.active{opacity:1;visibility:visible}
+.notice-popup-box{background:var(--card-bg);border:1px solid var(--border-soft);border-radius:14px;padding:28px 20px;max-width:440px;width:100%;max-height:90vh;overflow-y:auto;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25);transform:translateY(15px);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.notice-popup-overlay.active .notice-popup-box{transform:translateY(0)}
+.notice-popup-title{font-size:1.2rem;color:var(--slate-blue);margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Noto Serif TC',serif;font-weight:600}
+.notice-popup-content{font-size:.9rem;margin-bottom:22px;line-height:1.8}
+.notice-popup-btn{background:var(--slate-blue);color:#fff;border:none;padding:11px 30px;font-size:.9rem;border-radius:30px;cursor:pointer;letter-spacing:.05em}
+.notice-popup-btn:disabled{background:#cfcac0;cursor:not-allowed}
+.line-step-badge{display:inline-block;background:var(--dusty-pink);font-size:.78rem;padding:2px 8px;border-radius:10px;font-weight:500;margin-bottom:6px}
+.line-join-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--line-green);color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-size:.92rem;font-weight:500;margin-bottom:10px;box-shadow:0 4px 12px rgba(6,199,85,.25)}
+.already-friend-checkbox{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted);cursor:pointer;margin-bottom:16px;padding:6px 10px;border-radius:6px;background:#fbf9f2;text-align:left}
+.already-friend-checkbox input{accent-color:var(--slate-blue);width:18px;height:18px}
+.line-input-wrap{text-align:left;background:#faf8f2;border:1px solid var(--border-soft);padding:14px;border-radius:8px;margin-bottom:18px}
+.remit-warning{background:#fff6ee;border:1px solid var(--dusty-pink);border-left:4px solid #c85a4a;border-radius:6px;padding:10px 12px;font-size:.82rem;text-align:left;margin-bottom:14px;line-height:1.7}
 
-    /* 彈窗遮罩 */
-    .notice-popup-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(43, 51, 51, 0.65);
-      backdrop-filter: blur(4px);
-      z-index: 9999;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-      padding: 16px;
-    }
-    .notice-popup-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .notice-popup-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 28px 20px;
-      max-width: 440px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-      transform: translateY(15px);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .notice-popup-overlay.active .notice-popup-box {
-      transform: translateY(0);
-    }
-    .notice-popup-title {
-      font-size: 1.2rem;
-      color: var(--slate-blue);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .notice-popup-content {
-      font-size: 0.9rem;
-      color: var(--deep-ink);
-      margin-bottom: 22px;
-      line-height: 1.8;
-    }
-    .notice-popup-btn {
-      background-color: var(--slate-blue);
-      color: #fff;
-      border: none;
-      padding: 11px 30px;
-      font-size: 0.9rem;
-      border-radius: 30px;
-      cursor: pointer;
-      letter-spacing: 0.05em;
-    }
+/* 跑馬燈 */
+.marquee-bar{background:var(--dusty-pink);padding:6px 0;font-size:.78rem;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--border-soft);font-weight:500}
+.marquee-content{display:inline-block;padding-left:100%;animation:marquee 45s linear infinite}
+@keyframes marquee{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-100%,0,0)}}
+.marquee-content span{margin-right:50px}
 
-    /* LINE 驗證彈窗 */
-    .line-step-badge {
-      display: inline-block;
-      background: var(--dusty-pink);
-      color: var(--deep-ink);
-      font-size: 0.78rem;
-      padding: 2px 8px;
-      border-radius: 10px;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-    .line-join-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background-color: var(--line-green);
-      color: white;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
-    }
-    .already-friend-checkbox {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      margin-bottom: 16px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: #fbf9f2;
-      text-align: left;
-    }
-    .already-friend-checkbox input {
-      accent-color: var(--slate-blue);
-      width: 18px;
-      height: 18px;
-    }
-    .line-input-wrap {
-      text-align: left;
-      background: #faf8f2;
-      border: 1px solid var(--border-soft);
-      padding: 14px;
-      border-radius: 8px;
-      margin-bottom: 18px;
-    }
+/* 導覽列與 Logo */
+header{background:rgba(253,249,238,.96);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border-soft)}
+.nav-container{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px 18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep-ink);cursor:pointer}
+.logo svg{flex-shrink:0;display:block}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-text b{font-family:'Noto Serif TC',serif;font-size:1.28rem;font-weight:700;letter-spacing:.32em;margin-right:-.32em}
+.logo-text small{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.3em;color:var(--slate-blue);margin-top:3px;padding-top:3px;border-top:1px solid var(--sage-green)}
+.nav-btn{background:none;border:1px solid var(--slate-blue);padding:6px 12px;font-size:.8rem;border-radius:20px;color:var(--slate-blue);cursor:pointer;display:flex;align-items:center;gap:6px}
+.cart-trigger{background:none;border:none;font-size:1.25rem;color:var(--deep-ink);cursor:pointer;position:relative;padding:4px}
+.cart-count{position:absolute;top:-2px;right:-4px;background:var(--slate-blue);color:#fff;font-size:.68rem;width:17px;height:17px;display:flex;align-items:center;justify-content:center;border-radius:50%}
 
-    /* 頂部跑馬燈 */
-    .marquee-bar {
-      background-color: var(--dusty-pink);
-      color: var(--deep-ink);
-      padding: 6px 0;
-      font-size: 0.78rem;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 1px solid var(--border-soft);
-      font-weight: 500;
-    }
-    .marquee-content {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 45s linear infinite;
-    }
-    @keyframes marquee {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-100%, 0, 0); }
-    }
-    .marquee-content span { margin-right: 50px; }
+/* 側邊選單 */
+.side-menu{position:fixed;top:0;left:-320px;width:280px;height:100dvh;background:var(--card-bg);border-right:1px solid var(--border-soft);z-index:200;transition:transform .3s cubic-bezier(.16,1,.3,1);padding:28px 20px;box-shadow:10px 0 30px rgba(0,0,0,.06);overflow-y:auto}
+.side-menu.active{transform:translateX(320px)}
+.side-menu-close{background:none;border:none;color:var(--text-muted);font-size:1.3rem;float:right;cursor:pointer}
+.side-menu h3{color:var(--slate-blue);margin:15px 0 20px;font-size:1rem;padding-bottom:10px;border-bottom:1px solid var(--border-soft)}
+.side-menu ul{list-style:none}
+.side-menu ul li{margin-bottom:8px}
+.side-menu ul li a{color:var(--deep-ink);text-decoration:none;font-size:.92rem;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer}
+.side-menu ul li a:hover{background:var(--dusty-pink)}
+.side-menu ul li a.special{background:#fff6ee;border:1px dashed #c85a4a}
+.side-menu ul li a.special small{display:block;font-size:.72rem;color:var(--text-muted);line-height:1.4}
 
-    /* 導覽列 */
-    header {
-      background-color: rgba(253, 249, 238, 0.96);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .nav-container {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-    }
-    .logo {
-      font-size: 1.15rem;
-      color: var(--deep-ink);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .logo span { font-size: 0.7rem; color: var(--text-muted); font-family: 'Cinzel', serif; }
-    .nav-btn {
-      background: none;
-      border: 1px solid var(--slate-blue);
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 20px;
-      color: var(--slate-blue);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cart-trigger {
-      background: none;
-      border: none;
-      font-size: 1.25rem;
-      color: var(--deep-ink);
-      cursor: pointer;
-      position: relative;
-      padding: 4px;
-    }
-    .cart-count {
-      position: absolute;
-      top: -2px;
-      right: -4px;
-      background-color: var(--slate-blue);
-      color: white;
-      font-size: 0.68rem;
-      width: 17px;
-      height: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-    }
+/* 主視覺 */
+#main-hero-area{display:block;margin-bottom:16px}
+.hero-poster-container{width:100%;max-width:1080px;margin:16px auto 10px;padding:0 16px}
+.hero-poster-img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:var(--shadow-sm)}
+.hero-action-area{display:flex;justify-content:center;padding:8px 0}
+.hero-shop-btn{background:var(--slate-blue);color:#fff;border:none;padding:10px 30px;font-size:.9rem;border-radius:25px;cursor:pointer}
 
-    /* 側邊選單 */
-    .side-menu {
-      position: fixed;
-      top: 0;
-      left: -320px;
-      width: 280px;
-      height: 100dvh;
-      background-color: var(--card-bg); 
-      border-right: 1px solid var(--border-soft); 
-      color: var(--deep-ink);
-      z-index: 200;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      padding: 28px 20px;
-      box-shadow: 10px 0 30px rgba(0,0,0,0.06);
-    }
-    .side-menu.active { transform: translateX(320px); }
-    .side-menu-close {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.3rem;
-      float: right;
-      cursor: pointer;
-    }
-    .side-menu h3 {
-      color: var(--slate-blue);
-      margin-bottom: 20px;
-      margin-top: 15px;
-      font-size: 1rem;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .side-menu ul { list-style: none; }
-    .side-menu ul li { margin-bottom: 8px; }
-    .side-menu ul li a {
-      color: var(--deep-ink);
-      text-decoration: none;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .side-menu ul li a:hover { background-color: var(--dusty-pink); }
+.main-content{max-width:1160px;margin:10px auto 60px;padding:0 16px}
+.section-title{font-size:1.25rem;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";display:inline-block;width:4px;height:1.1em;background:var(--slate-blue);border-radius:2px}
+.global-notice-box{background:#fff;border:1px solid var(--border-soft);border-left:4px solid var(--sage-green);border-radius:8px;padding:14px 18px;margin-bottom:30px;font-size:.85rem;color:var(--text-muted);line-height:1.7}
 
-    /* 主視覺 */
-    #main-hero-area { display: block; margin-bottom: 16px; }
-    .hero-poster-container { width: 100%; max-width: 1080px; margin: 16px auto 10px auto; padding: 0 16px; }
-    .hero-poster-img { width: 100%; height: auto; display: block; border-radius: 12px; box-shadow: var(--shadow-sm); }
-    .hero-action-area { display: flex; justify-content: center; padding: 8px 0; }
-    .hero-shop-btn {
-      background-color: var(--slate-blue);
-      color: white;
-      border: none;
-      padding: 10px 30px;
-      font-size: 0.9rem;
-      border-radius: 25px;
-      cursor: pointer;
-    }
+/* 商品 */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.product-card{background:var(--card-bg);border:1px solid var(--border-soft);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.product-img-container{height:200px;background:#f7f5ed;position:relative;overflow:hidden;border-bottom:1px solid var(--border-soft)}
+.product-img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:rgba(253,249,238,.95);font-size:.7rem;padding:2px 8px;border-radius:10px;border:1px solid var(--sage-green)}
+.promo-stamp{position:absolute;top:10px;right:10px;background:var(--dusty-pink);font-size:.7rem;padding:2px 7px;border-radius:4px;font-weight:500}
+.product-info{padding:18px 16px;display:flex;flex-direction:column;flex-grow:1}
+.product-name{font-size:1rem;margin-bottom:6px;line-height:1.4}
+.product-desc{font-size:.82rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6;flex-grow:1}
+.product-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px dashed var(--border-soft);margin-bottom:14px}
+.product-price{font-size:1.15rem;color:var(--slate-blue);font-weight:600}
+.majia-big-card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.majia-left-box{display:flex;flex-direction:column;background:#f7f5ed;border-right:1px solid var(--border-soft)}
+@media(max-width:768px){.majia-big-card{grid-template-columns:1fr}.majia-left-box{border-right:none;border-bottom:1px solid var(--border-soft)}}
 
-    /* 內容容器 */
-    .main-content { max-width: 1160px; margin: 10px auto 60px auto; padding: 0 16px; }
-    .section-title {
-      font-size: 1.25rem;
-      color: var(--deep-ink);
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 1.1em;
-      background-color: var(--slate-blue);
-      border-radius: 2px;
-    }
-    .global-notice-box {
-      background: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--sage-green);
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 30px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
+/* 表單 */
+.spec-label{font-size:.8rem;color:var(--text-muted);margin-bottom:5px;display:block}
+.spec-select,.checkout-input,.checkout-textarea,.checkout-form-group select{width:100%;padding:9px 12px;border:1px solid var(--border-soft);border-radius:6px;font-family:inherit;font-size:.88rem;color:var(--deep-ink);background:#fff;margin-bottom:10px}
+.checkout-textarea{min-height:70px;resize:vertical;margin-bottom:0}
+.qty-control{display:flex;align-items:center;border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;width:100px}
+.qty-btn{background:#fdf9ee;border:none;width:30px;height:30px;cursor:pointer;font-size:1rem;color:var(--deep-ink)}
+.qty-input{width:40px;height:30px;text-align:center;border:none;border-left:1px solid var(--border-soft);border-right:1px solid var(--border-soft);font-size:.9rem;background:#fff;color:var(--deep-ink)}
+.add-to-cart-btn{background:var(--slate-blue);color:#fff;border:none;width:100%;padding:10px;border-radius:6px;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.shopee-thumbs{display:flex;gap:6px;padding:8px 12px;background:#fdf9ee;border-bottom:1px solid var(--border-soft);overflow-x:auto}
+.shopee-thumb-btn{width:42px;height:42px;border:1px solid var(--border-soft);border-radius:4px;overflow:hidden;cursor:pointer;padding:0;background:none;flex-shrink:0}
+.shopee-thumb-btn.active{border-color:var(--slate-blue);border-width:2px}
+.shopee-thumb-btn img{width:100%;height:100%;object-fit:cover}
 
-    /* 商品卡片與網格 */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 22px;
-    }
-    .product-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-    .product-img-container {
-      height: 200px;
-      background-color: #f7f5ed;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .product-img { width: 100%; height: 100%; object-fit: cover; }
-    .tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background-color: rgba(253, 249, 238, 0.95);
-      color: var(--deep-ink);
-      font-size: 0.7rem;
-      padding: 2px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--sage-green);
-    }
-    .promo-stamp {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background-color: var(--dusty-pink);
-      color: var(--deep-ink);
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 500;
-    }
-    .product-info { padding: 18px 16px; display: flex; flex-direction: column; flex-grow: 1; }
-    .product-name { font-size: 1rem; color: var(--deep-ink); margin-bottom: 6px; line-height: 1.4; }
-    .product-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; flex-grow: 1; }
-    .product-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-soft);
-      margin-bottom: 14px;
-    }
-    .product-price { font-size: 1.15rem; color: var(--slate-blue); font-weight: 600; }
+/* 自家欄位 */
+.custom-notice{background:#fff6ee;border:2px solid var(--dusty-pink);border-left:6px solid #c85a4a;border-radius:10px;padding:16px 18px;margin-bottom:22px;font-size:.9rem;line-height:1.8}
+.custom-notice strong{color:#a8402f}
+.custom-form{max-width:520px;background:#fff;border:1px solid var(--border-soft);border-radius:12px;padding:20px 18px;box-shadow:var(--shadow-sm)}
+.custom-form .row{display:flex;gap:12px;align-items:flex-end;margin-bottom:12px}
+.custom-form .row>div{flex:1}
 
-    /* 馬家麵線跨欄卡片 */
-    .majia-big-card {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-    }
-    .majia-left-box {
-      display: flex;
-      flex-direction: column;
-      background: #f7f5ed;
-      border-right: 1px solid var(--border-soft);
-    }
-    @media (max-width: 768px) {
-      .majia-big-card { grid-template-columns: 1fr; }
-      .majia-left-box { border-right: none; border-bottom: 1px solid var(--border-soft); }
-    }
+/* 購物車 */
+.cart-sidebar{position:fixed;top:0;right:0;width:100%;max-width:380px;height:100dvh;background:var(--card-bg);border-left:1px solid var(--border-soft);z-index:200;transform:translateX(100%);transition:transform .3s cubic-bezier(.16,1,.3,1);overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:-10px 0 35px rgba(0,0,0,.1);display:flex;flex-direction:column}
+.cart-sidebar.active{transform:translateX(0)}
+.cart-header{padding:16px 20px;border-bottom:1px solid var(--border-soft);background:#fcfbf7;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.cart-items-container{padding:18px 20px;flex-grow:1}
+.cart-footer{padding:18px 20px 45px;border-top:1px solid var(--border-soft);background:#faf7ee}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--border-soft)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-size:.9rem;margin-bottom:2px;font-weight:500}
+.confirmed-badge{display:inline-block;background:var(--dusty-pink);font-size:.68rem;padding:0 7px;border-radius:8px;margin-left:4px;font-weight:500}
+.del-btn{background:none;border:none;color:#b8695c;cursor:pointer;font-size:1rem;padding:6px}
+.checkout-form-group{margin-bottom:12px}
+.checkout-form-group label{display:block;font-size:.82rem;margin-bottom:5px;font-weight:500}
+.checkout-form-group .checkout-input,.checkout-form-group select{margin-bottom:0}
+.store-fields-box{background:#f4f6f5;border:1px solid var(--sage-green);border-radius:6px;padding:12px;margin-bottom:12px}
+.cart-summary-row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px;color:var(--text-muted)}
+.cart-total{display:flex;justify-content:space-between;padding:10px 0 2px;font-size:1.1rem;font-weight:600;border-top:1px solid var(--border-soft);margin-top:10px;color:var(--slate-blue)}
+.checkout-btn{width:100%;background:var(--slate-blue);color:#fff;border:none;padding:13px;border-radius:6px;font-size:.95rem;font-weight:500;cursor:pointer;margin-top:12px;letter-spacing:.05em;touch-action:manipulation}
+.checkout-btn:disabled{background:#cfcac0;cursor:not-allowed}
+.overlay{position:fixed;inset:0;background:rgba(43,51,51,.45);backdrop-filter:blur(2px);z-index:150;display:none;opacity:0;transition:opacity .3s}
+.overlay.active{display:block;opacity:1}
 
-    /* 表單與控制項 */
-    .spec-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; display: block; }
-    .spec-select, .checkout-input, .checkout-textarea, .checkout-form-group select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--deep-ink);
-      background-color: #ffffff;
-      outline: none;
-    }
-    .spec-select:disabled, .checkout-form-group select:disabled {
-      background-color: #f1ede1;
-      color: #999385;
-      cursor: not-allowed;
-    }
-
-    .qty-control {
-      display: flex;
-      align-items: center;
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      overflow: hidden;
-      width: 100px;
-    }
-    .qty-btn {
-      background: #fdf9ee;
-      border: none;
-      width: 30px;
-      height: 30px;
-      cursor: pointer;
-      font-size: 1rem;
-      color: var(--deep-ink);
-    }
-    .qty-input {
-      width: 40px;
-      height: 30px;
-      text-align: center;
-      border: none;
-      border-left: 1px solid var(--border-soft);
-      border-right: 1px solid var(--border-soft);
-      font-size: 0.9rem;
-      color: var(--deep-ink);
-      background: #fff;
-    }
-    .add-to-cart-btn {
-      background-color: var(--slate-blue);
-      color: white;
-      border: none;
-      width: 100%;
-      padding: 10px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .shopee-thumbs { display: flex; gap: 6px; padding: 8px 12px; background: #fdf9ee; border-bottom: 1px solid var(--border-soft); overflow-x: auto; }
-    .shopee-thumb-btn { width: 42px; height: 42px; border: 1px solid var(--border-soft); border-radius: 4px; overflow: hidden; cursor: pointer; padding: 0; background: none; flex-shrink: 0; }
-    .shopee-thumb-btn.active { border-color: var(--slate-blue); border-width: 2px; }
-    .shopee-thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* 購物車側欄 - 手機版重點優化 */
-    .cart-sidebar {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 100%;
-      max-width: 380px;
-      height: 100dvh; /* 適應手機動態瀏覽器工具列 */
-      background-color: var(--card-bg);
-      border-left: 1px solid var(--border-soft);
-      z-index: 200;
-      transform: translateX(100%);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch; /* 確保 iOS 平滑滾動 */
-      box-shadow: -10px 0 35px rgba(0,0,0,0.1);
-      display: flex;
-      flex-direction: column;
-    }
-    .cart-sidebar.active { transform: translateX(0); }
-    .cart-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-soft);
-      background-color: #fcfbf7;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .cart-items-container { padding: 18px 20px; flex-grow: 1; }
-    
-    /* 購物車底部留白，確保滑動至最底層時按鈕不會被擋住 */
-    .cart-footer {
-      padding: 18px 20px 45px 20px; /* 加大下方留白 */
-      border-top: 1px solid var(--border-soft);
-      background-color: #faf7ee;
-    }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-soft); }
-    .cart-item-info h4 { font-size: 0.9rem; color: var(--deep-ink); margin-bottom: 2px; font-weight: 500; }
-    .checkout-form-group { margin-bottom: 12px; }
-    .checkout-form-group label { display: block; font-size: 0.82rem; margin-bottom: 5px; color: var(--deep-ink); font-weight: 500; }
-    
-    .store-fields-box {
-      background: #f4f6f5;
-      border: 1px solid var(--sage-green);
-      border-radius: 6px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .bank-info-box {
-      background: #ffffff;
-      padding: 12px;
-      border: 1px dashed var(--slate-blue);
-      border-radius: 6px;
-      font-size: 0.8rem;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      color: var(--deep-ink);
-      line-height: 1.7;
-    }
-    .cart-summary-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted); }
-    .cart-total { display: flex; justify-content: space-between; padding: 10px 0 2px 0; font-size: 1.1rem; font-weight: 600; border-top: 1px solid var(--border-soft); margin-top: 10px; color: var(--slate-blue); }
-    
-    .checkout-btn {
-      width: 100%;
-      background-color: var(--slate-blue);
-      color: white;
-      border: none;
-      padding: 13px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 12px;
-      letter-spacing: 0.05em;
-      touch-action: manipulation;
-    }
-    .checkout-btn:active { background-color: var(--deep-ink); }
-    .checkout-btn:disabled { background-color: #cfcac0; cursor: not-allowed; }
-
-    /* 遮罩 */
-    .overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(43, 51, 51, 0.45);
-      backdrop-filter: blur(2px);
-      z-index: 150;
-      display: none;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .overlay.active { display: block; opacity: 1; }
-
-    /* 關於頁面區塊 */
-    .about-page-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 26px 18px;
-      margin: 16px auto 30px auto;
-      max-width: 780px;
-      box-shadow: var(--shadow-sm);
-    }
-    .about-tag {
-      display: inline-block;
-      background: var(--dusty-pink);
-      color: var(--deep-ink);
-      padding: 3px 10px;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      margin-bottom: 14px;
-      font-weight: 500;
-    }
-
-    footer {
-      background-color: var(--deep-ink);
-      color: #dfdbd0;
-      text-align: center;
-      padding: 35px 16px;
-      margin-top: 60px;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-    }
-
-    .page-section { display: none; }
-    .page-section.active { display: block; }
-  </style>
+.about-page-box{background:var(--card-bg);border:1px solid var(--border-soft);border-radius:12px;padding:26px 18px;margin:16px auto 30px;max-width:780px;box-shadow:var(--shadow-sm)}
+.about-tag{display:inline-block;background:var(--dusty-pink);padding:3px 10px;border-radius:4px;font-size:.78rem;margin-bottom:14px;font-weight:500}
+footer{background:var(--deep-ink);color:#dfdbd0;text-align:center;padding:35px 16px;margin-top:60px;font-size:.8rem}
+.page-section{display:none}
+.page-section.active{display:block}
+</style>
 </head>
 <body>
 
-  <!-- 漂浮購物車按鈕 -->
-  <div class="floating-cart-btn" id="floatingCartBtn">
-    <i class="fas fa-shopping-bag"></i>
-    <span class="floating-cart-count" id="floatingCartCount">0</span>
-  </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- LINE 確認下單彈窗 -->
-  <div class="notice-popup-overlay" id="lineConfirmPopup">
-    <div class="notice-popup-box">
-      <div class="notice-popup-title">
-        <i class="fab fa-line" style="color: var(--line-green); font-size: 1.5rem;"></i> 訂單送出前確認
-      </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; text-align: left; line-height: 1.6;">
-        親愛的朋友：為確保代購進度能第一時間向您回報，請確認已加入官方 LINE 讓我們在後台能核對您的單據：
-      </p>
+<div class="floating-cart-btn" id="floatingCartBtn">
+  <i class="fas fa-shopping-bag"></i>
+  <span class="floating-cart-count" id="floatingCartCount">0</span>
+</div>
 
-      <!-- 步驟一：LINE 加入好友按鈕 -->
-      <div id="lineJoinSection" style="text-align: left; margin-bottom: 4px;">
-        <span class="line-step-badge">步驟 1</span>
-        <a href="https://lin.ee/9kpW2Wl" target="_blank" class="line-join-btn" id="lineJoinLink">
-          <i class="fab fa-line" style="font-size: 1.2rem;"></i> 點我加入 LINE 官方帳號
-        </a>
-      </div>
-
-      <!-- 已加入好友核取方塊 -->
-      <label class="already-friend-checkbox">
-        <input type="checkbox" id="alreadyFriendCheck" onchange="toggleAlreadyFriend()">
-        <span>我先前已加入過官方 LINE 好友了</span>
-      </label>
-
-      <!-- 步驟二：填寫 LINE 暱稱 -->
-      <div class="line-input-wrap">
-        <span class="line-step-badge">步驟 2</span>
-        <label style="display:block; font-size: 0.82rem; margin-bottom: 6px; font-weight: 500; color: var(--deep-ink);">
-          請填寫您的 LINE 顯示名稱 / 暱稱：
-        </label>
-        <input type="text" id="popupLineNameInput" class="checkout-input" placeholder="例如：美美 (方便我們在後台找到您)" oninput="validateLineName()">
-        <p style="font-size: 0.72rem; color: #a39c91; margin-top: 4px;">*必填，輸入完成後即可點擊下方送出</p>
-      </div>
-
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="notice-popup-btn" style="background:#e8e4db; color:#555; padding:10px 14px; font-size:0.85rem;" onclick="closeLinePopup()">返回修改</button>
-        <button type="button" class="notice-popup-btn" id="finalSubmitBtn" style="flex:1; background-color: var(--line-green); font-size:0.88rem;" disabled onclick="executeRealSubmit()">正式確認送出代購</button>
-      </div>
+<!-- 送出前 LINE 確認 -->
+<div class="notice-popup-overlay" id="lineConfirmPopup">
+  <div class="notice-popup-box">
+    <div class="notice-popup-title"><i class="fab fa-line" style="color:var(--line-green);font-size:1.5rem"></i> 訂單送出前確認</div>
+    <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:12px;text-align:left;line-height:1.6">
+      為了第一時間回報代購進度，請先確認已加入官方 LINE，我們會在後台核對您的訂單：
+    </p>
+    <div class="remit-warning"><strong>💡 匯款提醒：</strong>送出訂單後，<strong>請等收到我們的 LINE 訊息確認訂單後，再進行匯款</strong>，請勿提前匯款。</div>
+    <div id="lineJoinSection" style="text-align:left;margin-bottom:4px">
+      <span class="line-step-badge">步驟 1</span>
+      <a href="https://lin.ee/9kpW2Wl" target="_blank" rel="noopener" class="line-join-btn"><i class="fab fa-line" style="font-size:1.2rem"></i> 點我加入 LINE 官方帳號</a>
+    </div>
+    <label class="already-friend-checkbox">
+      <input type="checkbox" id="alreadyFriendCheck" onchange="toggleAlreadyFriend()">
+      <span>我先前已加入過官方 LINE 好友了</span>
+    </label>
+    <div class="line-input-wrap">
+      <span class="line-step-badge">步驟 2</span>
+      <label style="display:block;font-size:.82rem;margin-bottom:6px;font-weight:500" for="popupLineNameInput">請填寫您的 LINE 顯示名稱 / 暱稱：</label>
+      <input type="text" id="popupLineNameInput" class="checkout-input" style="margin-bottom:0" placeholder="例如：美美（方便我們在後台找到您）" oninput="validateLineName()">
+      <p style="font-size:.72rem;color:#a39c91;margin-top:4px">*必填，輸入完成後即可送出</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="notice-popup-btn" style="background:#e8e4db;color:#555;padding:10px 14px;font-size:.85rem" onclick="closeLinePopup()">返回修改</button>
+      <button type="button" class="notice-popup-btn" id="finalSubmitBtn" style="flex:1;background:var(--line-green);font-size:.88rem" disabled onclick="executeRealSubmit()">正式確認送出代購</button>
     </div>
   </div>
+</div>
 
-  <!-- 首頁重要公告彈窗 -->
-  <div class="notice-popup-overlay" id="noticePopup">
-    <div class="notice-popup-box">
-      <div class="notice-popup-title">
-        <i class="fas fa-bullhorn"></i> 浯島海風・代購重要公告
+<!-- 送出成功 -->
+<div class="notice-popup-overlay" id="successPopup">
+  <div class="notice-popup-box">
+    <div style="font-size:2.6rem;color:var(--line-green);line-height:1"><i class="fas fa-circle-check"></i></div>
+    <div class="notice-popup-title" style="margin-top:10px">訂單已送出！</div>
+    <div class="notice-popup-content">
+      感謝您的訂購 🌿<br>
+      請到 <strong>LINE 官方帳號</strong> 跟我們確認訂單是否成立。<br>
+      <strong>收到我們的 LINE 訊息確認後，再進行匯款</strong>，匯款帳號會由您的服務窗口在 LINE 上提供。
+    </div>
+    <a href="https://lin.ee/9kpW2Wl" target="_blank" rel="noopener" class="line-join-btn"><i class="fab fa-line" style="font-size:1.2rem"></i> 前往 LINE 確認訂單</a>
+    <button class="notice-popup-btn" onclick="closeSuccess()">回到首頁</button>
+  </div>
+</div>
+
+<!-- 首頁公告 -->
+<div class="notice-popup-overlay" id="noticePopup">
+  <div class="notice-popup-box">
+    <div class="notice-popup-title"><i class="fas fa-bullhorn"></i> 浯島海風・代購重要公告</div>
+    <div class="notice-popup-content">
+      嗨！親愛的朋友們：<br>
+      本次金門代購將於 <strong>1/4 結單</strong>，要訂要快喔！<br>
+      全館提供 <strong>7-11 超商店到店（滿 $1,000 享免運）</strong>，也可選擇現場面交。<br>
+      為確保行李配額，全品項 <strong>每人每款限購 3 包</strong>。<br><br>
+      下單送出後記得 <strong>用 LINE 向我們確認訂單是否成立</strong>，<strong>確認後再匯款</strong>唷！
+    </div>
+    <button class="notice-popup-btn" onclick="closeNoticePopup()">我知道了</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- 側邊選單 -->
+<nav class="side-menu" id="sideMenu">
+  <button class="side-menu-close" id="closeMenu" aria-label="關閉選單"><i class="fas fa-times"></i></button>
+  <h3>📍 金門名產選物分類</h3>
+  <ul>
+    <li><a onclick="switchPage('home-page')"><i class="fas fa-home" style="color:var(--slate-blue)"></i> 返回選物首頁</a></li>
+    <li><a onclick="switchPage('ming-ji')"><i class="fas fa-wine-glass-alt" style="color:var(--slate-blue)"></i> 名記貢糖專區</a></li>
+    <li><a onclick="switchPage('ma-jia')"><i class="fas fa-mortar-pestle" style="color:var(--sage-green)"></i> 馬家麵線專區</a></li>
+    <li><a onclick="switchPage('cun-de')"><i class="fas fa-leaf" style="color:var(--sage-green)"></i> 存德中藥行專區</a></li>
+    <li><a onclick="switchPage('jin-rui-cheng')"><i class="fas fa-cookie" style="color:var(--slate-blue)"></i> 金瑞成貢糖專區</a></li>
+    <li><a onclick="switchPage('joan')"><i class="fas fa-drumstick-bite" style="color:var(--slate-blue)"></i> 喬安牧場肉乾專區</a></li>
+    <li><a class="special" onclick="switchPage('custom-order')"><i class="fas fa-pen-to-square" style="color:#c85a4a"></i><span>自家欄位<small>已事先跟我們說過、清單上沒有的商品</small></span></a></li>
+    <hr style="margin:14px 0;border:none;border-top:1px dashed var(--border-soft)">
+    <li><a onclick="switchPage('about-section')"><i class="fas fa-store-alt" style="color:var(--slate-blue)"></i> 🌿 關於選物鋪與老店故事</a></li>
+  </ul>
+</nav>
+
+<!-- 購物車 -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3 style="font-size:1.05rem">🛒 購物隨身車</h3>
+    <button class="side-menu-close" id="closeCart" style="float:none;font-size:1.2rem" aria-label="關閉購物車"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items-container" id="cartItems"></div>
+
+  <div class="cart-footer">
+    <form action="https://formspree.io/f/mojbbrdo" method="POST" id="shopeeCheckoutForm" onsubmit="return false">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <input type="hidden" name="代購總明細" id="hiddenCartDetails">
+      <input type="hidden" name="商品小計" id="hiddenCartSubtotal">
+      <input type="hidden" name="運費金額" id="hiddenCartShipping">
+      <input type="hidden" name="預計結帳總金額" id="hiddenCartTotal">
+      <input type="hidden" name="LINE顯示名稱" id="hiddenLineName">
+      <input type="hidden" name="是否已加好友" id="hiddenAlreadyFriend" value="否">
+
+      <div class="checkout-form-group">
+        <label for="serviceContactSelect">負責服務窗口：</label>
+        <select name="負責窗口" id="serviceContactSelect" required>
+          <option value="" disabled selected>請選擇服務窗口</option>
+          <option value="梁欣 (Penny)">梁欣 | 0967-242-917</option>
+          <option value="高川鎂 (Talia)">高川鎂 | 0963-529-959</option>
+        </select>
       </div>
-      <div class="notice-popup-content">
-        嗨！親愛的朋友們：<br>
-        我們現在 <strong>沒有結單時間，隨時隨地都能訂</strong>！<br>
-        全館提供 <strong>7-11 超商店到店（滿 $1,000 享免運）</strong>！<br>
-        為確保行李配額，全品項 <strong>每人每款限購 3 包</strong>。<br><br>
-        下單送出後記得<strong>用LINE向我們確認訂單是否成立</strong>唷！
+      <div class="checkout-form-group">
+        <label for="buyerNameInput">您的訂購姓名：</label>
+        <input type="text" name="訂購人姓名" id="buyerNameInput" class="checkout-input" required placeholder="例如：王小明">
       </div>
-      <button class="notice-popup-btn" onclick="closeNoticePopup()">我知道了</button>
+      <div class="checkout-form-group">
+        <label for="buyerPhoneInput">聯絡電話：</label>
+        <input type="tel" name="聯絡電話" id="buyerPhoneInput" class="checkout-input" required placeholder="例如：0912345678">
+      </div>
+
+      <div class="checkout-form-group">
+        <label for="deliveryMethodSelect">取貨方式：</label>
+        <select name="取貨方式" id="deliveryMethodSelect" onchange="onDeliveryChange()">
+          <option value="7-11超商取貨" selected>7-11 超商取貨（滿 $1,000 免運，未滿加 $60）</option>
+          <option value="現場面交自取">現場面交自取（免運費）</option>
+        </select>
+      </div>
+
+      <div id="storeAddressBox" class="store-fields-box">
+        <div class="checkout-form-group" style="margin-bottom:8px">
+          <label style="color:var(--slate-blue)"><i class="fas fa-store"></i> 7-11 門市店名 (必填)：</label>
+          <input type="text" name="7-11門市名稱" id="storeNameInput" class="checkout-input" placeholder="例如：金門金東門市">
+        </div>
+        <div class="checkout-form-group" style="margin-bottom:0">
+          <label style="color:var(--slate-blue)"><i class="fas fa-map-marker-alt"></i> 7-11 門市地址或店號 (必填)：</label>
+          <input type="text" name="7-11門市地址" id="storeAddressInput" class="checkout-input" placeholder="例如：金門縣金城鎮民生路XX號 / 店號">
+        </div>
+      </div>
+
+      <div class="checkout-form-group">
+        <label for="paymentMethodSelect">付款方式：</label>
+        <select name="付款方式" id="paymentMethodSelect" onchange="onPaymentChange()">
+          <option value="LINE確認訂單後匯款" selected>LINE 確認訂單後匯款</option>
+          <option value="現場面交付款">現場面交付款</option>
+        </select>
+      </div>
+      <div class="remit-warning" id="remitNotice">
+        <strong>⚠️ 請先不要匯款！</strong><br>
+        送出訂單後，請等收到我們的 LINE 訊息確認訂單，<strong>確認後</strong>再進行匯款。匯款帳號會由您的服務窗口在 LINE 上提供。
+      </div>
+      <div class="remit-warning" id="cashNotice" style="display:none">
+        選擇現場面交付款，請於面交當天現場付清。仍需在 LINE 上與我們確認訂單。
+      </div>
+
+      <div class="checkout-form-group">
+        <label style="color:var(--text-muted)"><i class="fas fa-magic"></i> 訂單備註 / 許願池：</label>
+        <textarea name="親友許願與備註" class="checkout-textarea" placeholder="想要其他金門好物歡迎在這邊留言，這樣就有機會在下次代購清單內看到它喔！"></textarea>
+      </div>
+
+      <div class="cart-summary-row" style="margin-top:14px"><span>商品小計：</span><span id="cartSubtotalText">NT$ 0</span></div>
+      <div class="cart-summary-row"><span>運費：</span><span id="cartShippingText" style="color:var(--slate-blue)">NT$ 0</span></div>
+      <div class="cart-total"><span>預計應付總金額：</span><span id="cartTotalText">NT$ 0</span></div>
+
+      <button type="button" class="checkout-btn" id="openLinePopupBtn" disabled onclick="handlePreCheckout()">下一步：確認並加入 LINE</button>
+    </form>
+  </div>
+</div>
+
+<div class="marquee-bar">
+  <div class="marquee-content">
+    <span>📢 【結單日程】本次金門代購將於 1/4 正式結單！</span>
+    <span>📦 【超商寄送】全館滿 NT$ 1,000 即享 7-11 免運優惠！</span>
+    <span>💬 【匯款提醒】下單後請等收到 LINE 確認訊息，再進行匯款。</span>
+    <span>📌 【限購守則】為確保行李配額，全館品項每人每款限購 3 包。</span>
+  </div>
+</div>
+
+<header>
+  <div class="nav-container">
+    <button class="nav-btn" id="openMenu"><i class="fas fa-bars"></i> 分類專區</button>
+    <a onclick="switchPage('home-page')" class="logo" aria-label="浯島海風 首頁">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><clipPath id="logoClip"><circle cx="24" cy="24" r="21"/></clipPath></defs>
+        <circle cx="24" cy="24" r="22.5" fill="none" stroke="#C1C2A7" stroke-width="1"/>
+        <g clip-path="url(#logoClip)">
+          <rect width="48" height="48" fill="#778585"/>
+          <circle cx="32" cy="15" r="5" fill="#EBD6CE"/>
+          <path d="M6 12h13a3 3 0 1 0-3-3" fill="none" stroke="#FDF9EE" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
+          <path d="M4 20h9a2.4 2.4 0 1 1-2.4 2.4" fill="none" stroke="#FDF9EE" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+          <path d="M5 32 Q13 21 22 28 Q29 23 43 32 V48 H5Z" fill="#C1C2A7"/>
+          <path d="M3 34q5-3.5 10 0t10 0 10 0 10 0 5 0" fill="none" stroke="#FDF9EE" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M3 40q5-3.5 10 0t10 0 10 0 10 0 5 0" fill="none" stroke="#FDF9EE" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+        </g>
+      </svg>
+      <span class="logo-text"><b>浯島海風</b><small>SEABREEZE KINMEN</small></span>
+    </a>
+    <div class="nav-tools">
+      <button class="cart-trigger" id="openCart" aria-label="開啟購物車"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="globalCartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div id="main-hero-area">
+  <section class="hero-poster-container">
+    <img src="https://i.ibb.co/HDnbH2BF/Chat-GPT-Image-2026-5-31-10-38-33.png" class="hero-poster-img" onerror="imgError(this)" alt="浯島海風選物鋪">
+  </section>
+  <div class="hero-action-area"><button class="hero-shop-btn" onclick="document.getElementById('openMenu').click()">探索金門島嶼風味</button></div>
+</div>
+
+<main class="main-content">
+  <div class="global-notice-box">
+    <strong>【關於現場採購與出貨】</strong><br>
+    本站所有伴手禮皆由我們抵達金門現場後，親赴各百年老店排隊採買。老鋪產量有限，如遇現場特定口味缺貨，我們會在第一時間主動聯絡您更換或全額退款。
+  </div>
+
+  <div id="home-page" class="page-section active">
+    <h2 class="section-title">本季島嶼選物推薦</h2>
+    <div class="product-grid" id="featured-grid"></div>
+  </div>
+
+  <div id="about-section" class="page-section">
+    <div class="about-page-box">
+      <div class="about-tag">ISLAND STORY</div>
+      <h3 style="margin-bottom:14px;font-size:1.2rem">把金門的海風與時光，細細捎送入日常</h3>
+      <p style="font-size:.9rem;margin-bottom:20px;text-align:justify">【浯島海風】源自對金門這座島嶼深刻的眷戀。我們穿梭於老街巷弄與石板路之間，為大家挑選最具在地溫度的伴手禮。若有清單之外心儀的名產，歡迎在結帳頁面的許願池留下名字，我們將盡力為您尋訪。</p>
+      <div style="font-size:.9rem;text-align:justify;margin-bottom:20px">
+        <h4 style="color:var(--slate-blue);margin-top:12px">🍬 名記貢糖｜古法揉作的千層工藝</h4>
+        <p>名記貢糖是許多人心中的金門經典伴手禮。堅持遵循傳統工法，從花生研磨、高溫熬煮到反覆揉製，每一步都講究細節。入口香酥不膩、層次豐富，承載著濃濃的金門記憶。</p>
+        <h4 style="color:var(--slate-blue);margin-top:12px">🍜 馬家麵線｜陽光與海風的交響曲</h4>
+        <p>馬家麵線傳承五代手工製麵技藝，利用金門純淨水質、溫暖陽光與料羅灣海風自然風乾。麵線香氣濃郁、口感Q彈，久煮不爛，是許多家庭餐桌上的經典選擇。</p>
+        <h4 style="color:var(--slate-blue);margin-top:12px">🌿 存德中藥行｜百年淬鍊的香料傳奇</h4>
+        <p>創立百餘年的存德中藥行，是許多金門人熟悉的老字號。店內香料皆由老師傅精心調配研磨，胡椒粉與十三香更是深受喜愛。</p>
+        <h4 style="color:var(--slate-blue);margin-top:12px">🍬 金瑞成貢糖｜烈嶼的酥香記憶</h4>
+        <p>來自小金門烈嶼的金瑞成，以獨特的竹葉香貢糖聞名。除了保留傳統風味，也持續結合在地食材進行創新，讓每一口都能品嚐到烈嶼的特色。</p>
+        <h4 style="color:var(--slate-blue);margin-top:12px">🥩 喬安牧場｜高粱酒香中的戰地風味</h4>
+        <p>喬安牧場選用優質牛肉製作肉乾，並加入金門高粱酒入味。經過慢火烘烤後肉質扎實有嚼勁，同時保留淡淡酒香。</p>
+      </div>
+      <button onclick="switchPage('home-page')" class="hero-shop-btn" style="padding:9px 24px;font-size:.85rem">回到推薦選物</button>
     </div>
   </div>
 
-  <div class="overlay" id="overlay"></div>
+  <div id="ming-ji" class="page-section"><h2 class="section-title">名記貢糖專區</h2><div class="product-grid" id="mingji-grid"></div></div>
+  <div id="ma-jia" class="page-section"><h2 class="section-title">馬家麵線專區</h2><div class="product-grid" id="majia-grid"></div></div>
+  <div id="cun-de" class="page-section"><h2 class="section-title">存德中藥行專區</h2><div class="product-grid" id="cunde-grid"></div></div>
+  <div id="jin-rui-cheng" class="page-section"><h2 class="section-title">金瑞成貢糖專區</h2><div class="product-grid" id="jinruicheng-grid"></div></div>
+  <div id="joan" class="page-section"><h2 class="section-title">喬安牧場肉乾專區</h2><div class="product-grid" id="joan-grid"></div></div>
 
-  <!-- 側邊分類選單 -->
-  <nav class="side-menu" id="sideMenu">
-    <button class="side-menu-close" id="closeMenu"><i class="fas fa-times"></i></button>
-    <h3>📍 金門名產選物分類</h3>
-    <ul>
-      <li><a onclick="switchPage('home-page')"><i class="fas fa-home" style="color:var(--slate-blue);"></i> 返回選物首頁</a></li>
-      <li><a onclick="switchPage('ming-ji')"><i class="fas fa-wine-glass-alt" style="color:var(--slate-blue);"></i> 名記貢糖專區</a></li>
-      <li><a onclick="switchPage('ma-jia')"><i class="fas fa-mortar-pestle" style="color:var(--sage-green);"></i> 馬家麵線專區</a></li>
-      <li><a onclick="switchPage('cun-de')"><i class="fas fa-leaf" style="color:var(--sage-green);"></i> 存德中藥行專區</a></li>
-      <li><a onclick="switchPage('jin-rui-cheng')"><i class="fas fa-cookie" style="color:var(--slate-blue);"></i> 金瑞成貢糖專區</a></li>
-      <li><a onclick="switchPage('joan')"><i class="fas fa-drumstick-bite" style="color:var(--slate-blue);"></i> 喬安牧場肉乾專區</a></li>
-      <hr style="margin: 14px 0; border: none; border-top: 1px dashed var(--border-soft);">
-      <li><a onclick="showAboutSection()"><i class="fas fa-store-alt" style="color:var(--slate-blue);"></i> 🌿 關於選物鋪與老店故事</a></li>
-    </ul>
-  </nav>
-
-  <!-- 購物車側欄 -->
-  <div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-      <h3 style="font-size:1.05rem; color:var(--deep-ink);">🛒 購物隨身車</h3>
-      <button class="side-menu-close" id="closeCart" style="float:none; font-size:1.2rem;"><i class="fas fa-times"></i></button>
+  <!-- 自家欄位 -->
+  <div id="custom-order" class="page-section">
+    <h2 class="section-title">自家欄位｜已確認的清單外商品</h2>
+    <div class="custom-notice">
+      <strong>📝 請先看這裡：</strong><br>
+      如果您<strong>已經事先跟我們說過要買什麼，而且我們已經確認</strong>，就可以直接在下方填寫。<br>
+      填寫後加入代購車，我們會再到 <strong>LINE</strong> 上跟您確認一次。
     </div>
-    
-    <div class="cart-items-container" id="cartItems">
-      <p style="color: var(--text-muted); text-align: center; margin-top: 30px;">代購車空空，快去挑選金門好物吧！</p>
-    </div>
-
-    <div class="cart-footer">
-      <form action="https://formspree.io/f/mojbbrdo" method="POST" id="shopeeCheckoutForm">
-        <input type="hidden" name="代購總明細" id="hiddenCartDetails">
-        <input type="hidden" name="商品小計" id="hiddenCartSubtotal">
-        <input type="hidden" name="運費金額" id="hiddenCartShipping">
-        <input type="hidden" name="預計結帳總金額" id="hiddenCartTotal">
-        <input type="hidden" name="LINE顯示名稱" id="hiddenLineName">
-        <input type="hidden" name="是否已加好友" id="hiddenAlreadyFriend" value="否">
-
-        <div class="checkout-form-group">
-          <label>負責服務窗口：</label>
-          <select name="負責窗口" id="serviceContactSelect" required>
-            <option value="" disabled selected>請選擇服務窗口</option>
-            <option value="梁欣 (Penny)">梁欣 | 0967-242-917</option>
-            <option value="高川鎂 (Talia)">高川鎂 | 0963-529-959</option>
-          </select>
+    <div class="custom-form">
+      <label class="spec-label" for="customName">商品名稱</label>
+      <input type="text" id="customName" class="checkout-input" maxlength="60" placeholder="例如：○○老店 花生酥">
+      <label class="spec-label" for="customSpec">規格 / 備註</label>
+      <input type="text" id="customSpec" class="checkout-input" maxlength="60" placeholder="例如：原味 / 500g">
+      <div class="row">
+        <div>
+          <label class="spec-label" for="customPrice">單價（跟我們確認過的價格）</label>
+          <input type="number" id="customPrice" class="checkout-input" style="margin-bottom:0" min="1" inputmode="numeric" placeholder="NT$">
         </div>
-
-        <div class="checkout-form-group">
-          <label>您的訂購姓名：</label>
-          <input type="text" name="訂購人姓名" id="buyerNameInput" class="checkout-input" required placeholder="例如：王小明">
+        <div style="flex:0 0 100px">
+          <label class="spec-label">數量</label>
+          <div class="qty-control"><button type="button" class="qty-btn" onclick="chgQty('custom',-1,20)">-</button><input type="text" class="qty-input" id="qty-custom" value="1" readonly><button type="button" class="qty-btn" onclick="chgQty('custom',1,20)">+</button></div>
         </div>
-        <div class="checkout-form-group">
-          <label>聯絡電話：</label>
-          <input type="tel" name="聯絡電話" id="buyerPhoneInput" class="checkout-input" required placeholder="例如：0912345678">
-        </div>
-
-        <!-- 取貨方式（自取鎖定） -->
-        <div class="checkout-form-group">
-          <label>取貨方式：</label>
-          <select name="取貨方式" id="deliveryMethodSelect" required>
-            <option value="7-11超商取貨" selected>7-11 超商取貨 (滿 $1,000 免運，未滿加 $60)</option>
-            <option value="現場面交自取" disabled>現場面交自取 (暫不開放)</option>
-          </select>
-        </div>
-
-        <!-- 7-11 門市填寫欄 -->
-        <div id="storeAddressBox" class="store-fields-box">
-          <div class="checkout-form-group" style="margin-bottom: 8px;">
-            <label style="color: var(--slate-blue); font-weight:500;"><i class="fas fa-store"></i> 7-11 門市店名 (必填)：</label>
-            <input type="text" name="7-11門市名稱" id="storeNameInput" class="checkout-input" required placeholder="例如：金門金東門市">
-          </div>
-          <div class="checkout-form-group" style="margin-bottom: 0;">
-            <label style="color: var(--slate-blue); font-weight:500;"><i class="fas fa-map-marker-alt"></i> 7-11 門市地址或店號 (必填)：</label>
-            <input type="text" name="7-11門市地址" id="storeAddressInput" class="checkout-input" required placeholder="例如：金門縣金城鎮民生路XX號 / 店號">
-          </div>
-        </div>
-
-        <!-- 付款方式（面交鎖定，僅開放轉帳） -->
-        <div class="checkout-form-group">
-          <label>付款方式：</label>
-          <select name="付款方式" id="paymentMethodSelect" required>
-            <option value="銀行轉帳" selected>銀行轉帳 🏧 (唯一支援)</option>
-            <option value="面交/當場付清" disabled>現場面交付款 (暫不開放)</option>
-          </select>
-        </div>
-
-        <!-- 匯款資訊與末五碼填寫 -->
-        <div id="bankInfoBox" class="bank-info-box">
-          <strong style="color:var(--deep-ink);">📢 匯款帳戶說明：</strong><br>
-          <span style="color: var(--slate-blue); font-weight:500;">👉 若您由 梁欣 服務：</span><br>
-          • 銀行名稱：中華郵政 (700)<br>
-          • 匯款帳號：01210991211403<br><br>
-          <span style="color: var(--slate-blue); font-weight:500;">👉 若您由 高川鎂 服務：</span><br>
-          • 銀行名稱：國泰 (013)<br>
-          • 匯款帳號：135500282633<br>
-          <hr style="margin: 6px 0; border: none; border-top: 1px dashed var(--border-soft);">
-          <span style="color: var(--slate-blue); font-size: 0.75rem;">*請務必匯款至負責您訂單之窗口帳戶，以便核對。</span>
-        </div>
-
-        <div class="checkout-form-group" id="cardNumberField">
-          <label style="color: var(--slate-blue); font-weight:500;">轉帳帳號末 5 碼 (必填供對帳)：</label>
-          <input type="text" name="轉帳末五碼" id="cardNumInput" class="checkout-input" maxlength="5" required placeholder="例如：12345">
-        </div>
-
-        <div class="checkout-form-group">
-          <label style="color: var(--text-muted);"><i class="fas fa-magic"></i> 訂單備註 / 許願池：</label>
-          <textarea name="親友許願與備註" class="checkout-textarea" placeholder="想要其他金門好物歡迎在這邊留言，這樣就有機會在下次代購清單內看到它喔！"></textarea>
-        </div>
-
-        <div class="cart-summary-row" style="margin-top: 14px;">
-          <span>商品小計：</span>
-          <span id="cartSubtotalText">NT$ 0</span>
-        </div>
-        <div class="cart-summary-row">
-          <span>運費 (7-11 滿千免運)：</span>
-          <span id="cartShippingText" style="color: var(--slate-blue);">NT$ 0</span>
-        </div>
-        <div class="cart-total">
-          <span>預計應付總金額：</span>
-          <span id="cartTotalText">NT$ 0</span>
-        </div>
-        
-        <button type="button" class="checkout-btn" id="openLinePopupBtn" disabled onclick="handlePreCheckout()">下一步：確認並加入 LINE</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 頂部跑馬燈 -->
-  <div class="marquee-bar">
-    <div class="marquee-content">
-      <span>📢 【結單日程】本次金門代購將於 6/29 正式結單！</span>
-      <span>📦 【超商寄送】全館滿 NT$ 1,000 即享 7-11 免運優惠！</span>
-      <span>🌾 【風土選物】遵循古法製作，將金門的醇厚滋味親自捎回。</span>
-      <span>📌 【限購守則】為確保行李配額，全館品項每人每款限購 3 包。</span>
-    </div>
-  </div>
-
-  <!-- 頁首導覽 -->
-  <header>
-    <div class="nav-container">
-      <button class="nav-btn" id="openMenu"><i class="fas fa-bars"></i> 分類專區</button>
-      <a onclick="switchPage('home-page')" class="logo">
-        <i class="fas fa-wind" style="color: var(--slate-blue);"></i> 浯島海風 <span>SEABREEZE</span>
-      </a>
-      <div class="nav-tools">
-        <button class="cart-trigger" id="openCart">
-          <i class="fas fa-shopping-bag"></i>
-          <span class="cart-count" id="globalCartCount">0</span>
-        </button>
       </div>
-    </div>
-  </header>
-
-  <!-- 主視覺大圖 -->
-  <div id="main-hero-area">
-    <section class="hero-poster-container">
-      <img src="https://i.ibb.co/HDnbH2BF/Chat-GPT-Image-2026-5-31-10-38-33.png" class="hero-poster-img" onerror="imgError(this)" alt="浯島海風選物鋪">
-    </section>
-
-    <div class="hero-action-area">
-      <button class="hero-shop-btn" onclick="document.getElementById('openMenu').click()">探索金門島嶼風味</button>
+      <button type="button" class="add-to-cart-btn" onclick="addCustom()">加入代購車</button>
     </div>
   </div>
+</main>
 
-  <!-- 主要內容區 -->
-  <main class="main-content">
-    <div class="global-notice-box">
-      <strong>【關於現場採購與出貨】</strong><br>
-      本站所有伴手禮皆由我們抵達金門現場後，親赴各百年老店排隊採買。老鋪產量有限，如遇現場特定口味缺貨，我們會在第一時間主動聯絡您更換或全額退款。
-    </div>
+<footer>
+  <p>© 2026 浯島海風｜金門好物島嶼選品</p>
+  <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px;font-size:.78rem;color:#a89f95">
+    <p style="margin-bottom:4px">梁欣 | 電話: 0967-242-917 | 信箱: penny.60732@gmail.com</p>
+    <p>高川鎂 | 電話: 0963-529-959 | 信箱: talia960728@gmail.com</p>
+  </div>
+</footer>
 
-    <!-- 首頁精選 -->
-    <div id="home-page" class="page-section active">
-      <h2 class="section-title">本季島嶼選物推薦</h2>
-      <div class="product-grid" id="featured-grid"></div>
-    </div>
+<script>
+var LIMIT = 3, CART_KEY = 'wudao_cart_v2', cart = [];
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-    <!-- 店鋪故事專區 -->
-    <div id="about-section" class="page-section">
-      <div class="about-page-box">
-        <div class="about-tag">ISLAND STORY</div>
-        <h3 style="margin-bottom: 14px; color: var(--deep-ink); font-size: 1.2rem;">把金門的海風與時光，細細捎送入日常</h3>
-        <p style="font-size: 0.9rem; color: var(--deep-ink); margin-bottom: 20px; text-align: justify; line-height: 1.8;">
-          【浯島海風】源自對金門這座島嶼深刻的眷戀。我們穿梭於老街巷弄與石板路之間，為大家挑選最具在地溫度的伴手禮。若有清單之外心儀的名產，歡迎在結帳頁面的許願池留下名字，我們將盡力為您尋訪。
-        </p>
-        <div style="font-size: 0.9rem; color: var(--deep-ink); text-align: justify; line-height: 1.8; margin-bottom: 20px;">
-          <h4 style="color:var(--slate-blue); margin-top: 12px;">🍬 名記貢糖｜古法揉作的千層工藝</h4>
-          <p>名記貢糖是許多人心中的金門經典伴手禮。堅持遵循傳統工法，從花生研磨、高溫熬煮到反覆揉製，每一步都講究細節。入口香酥不膩、層次豐富，承載著濃濃的金門記憶。</p>
-          
-          <h4 style="color:var(--slate-blue); margin-top: 12px;">🍜 馬家麵線｜陽光與海風的交響曲</h4>
-          <p>馬家麵線傳承五代手工製麵技藝，利用金門純淨水質、溫暖陽光與料羅灣海風自然風乾。麵線香氣濃郁、口感Q彈，久煮不爛，是許多家庭餐桌上的經典選擇。</p>
-          
-          <h4 style="color:var(--slate-blue); margin-top: 12px;">🌿 存德中藥行｜百年淬鍊的香料傳奇</h4>
-          <p>創立百餘年的存德中藥行，是許多金門人熟悉的老字號。店內香料皆由老師傅精心調配研磨，胡椒粉與十三香更是深受喜愛。</p>
-          
-          <h4 style="color:var(--slate-blue); margin-top: 12px;">🍬 金瑞成貢糖｜烈嶼的酥香記憶</h4>
-          <p>來自小金門烈嶼的金瑞成，以獨特的竹葉香貢糖聞名。除了保留傳統風味，也持續結合在地食材進行創新，讓每一口都能品嚐到烈嶼的特色。</p>
-          
-          <h4 style="color:var(--slate-blue); margin-top: 12px;">🥩 喬安牧場｜高粱酒香中的戰地風味</h4>
-          <p>喬安牧場選用優質牛肉製作肉乾，並加入金門高粱酒入味。經過慢火烘烤後肉質扎實有嚼勁，同時保留淡淡酒香。</p>
-        </div>
-        <button onclick="switchPage('home-page')" class="hero-shop-btn" style="padding: 9px 24px; font-size: 0.85rem;">回到推薦選物</button>
-      </div>
-    </div>            
+/* ---------- 小提示 ---------- */
+var toastTimer;
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
 
-    <!-- 各專區容器 -->
-    <div id="ming-ji" class="page-section">
-      <h2 class="section-title">名記貢糖專區</h2>
-      <div class="product-grid" id="mingji-grid"></div>
-    </div>
-
-    <div id="ma-jia" class="page-section">
-      <h2 class="section-title">馬家麵線專區</h2>
-      <div class="product-grid" id="majia-grid"></div>
-    </div>
-
-    <div id="cun-de" class="page-section">
-      <h2 class="section-title">存德中藥行專區</h2>
-      <div class="product-grid" id="cunde-grid"></div>
-    </div>
-
-    <div id="jin-rui-cheng" class="page-section">
-      <h2 class="section-title">金瑞成貢糖專區</h2>
-      <div class="product-grid" id="jinruicheng-grid"></div>
-    </div>
-
-    <div id="joan" class="page-section">
-      <h2 class="section-title">喬安牧場肉乾專區</h2>
-      <div class="product-grid" id="joan-grid"></div>
-    </div>
-  </main>
-
-  <footer>
-    <p>© 2026 浯島海風｜金門好物島嶼選品</p>
-    <div style="margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; font-size: 0.78rem; color: #a89f95;">
-      <p style="margin-bottom: 4px;">梁欣 | 電話: 0967-242-917 | 信箱: penny.60732@gmail.com</p>
-      <p>高川鎂 | 電話: 0963-529-959 | 信箱: talia960728@gmail.com</p>
-    </div>
-  </footer>
-
-  <script>
-    var cart = [];
-
-    function showAboutSection() { switchPage('about-section'); }
-
-    function switchPage(pageId) {
-      var sections = document.querySelectorAll('.page-section');
-      for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active'); }
-      var heroArea = document.getElementById('main-hero-area');
-      if (heroArea) { heroArea.style.display = (pageId === 'home-page') ? 'block' : 'none'; }
-      var targetSec = document.getElementById(pageId);
-      if(targetSec) { targetSec.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    }
-
-    function imgError(img) {
-      img.onerror = null;
-      img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="120" viewBox="0 0 100 100" style="background:%23fdf9ee; border:1px dashed %23C1C2A7; border-radius:6px;"><text x="50%25" y="50%25" font-size="9" text-anchor="middle" fill="%23778585">浯島海風・選物</text></svg>';
-    }
-
-    function closeNoticePopup() { document.getElementById('noticePopup').classList.remove('active'); }
-
-    var majiaImages = [
-      { flavor: '原味', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_747e16b18ce335e0ba73ae9a08156aab.jpg' },    
-      { flavor: '高粱', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_298178abffe71f9b5bda10c335d4c4df.jpg' },    
-      { flavor: '山藥', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_59f016e4ac4adeef935cd4ce25a3f5c7.jpg' },    
-      { flavor: '番茄', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_6962a2ac12115d5d9ff17ff9dd88b29e.jpg' },    
-      { flavor: '蔬菜', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_2f17bb61cf13c46613aaa07e1811e0df.jpg' },    
-      { flavor: '紫地瓜', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_661290709e524a3641f5b99fed6a07cd.jpg' },   
-      { flavor: '南瓜', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_8884a2e12daa4785229770d8429b4b3c.jpg' },  
-      { flavor: '中麵', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_dbaed59a59df42901c1966da3731d7a1.jpg' },    
-      { flavor: '寬麵', url: 'https://www.majanoodles.com.tw/upload_image/productsCover/productsCover_dbaed59a59df42901c1966da3731d7a1.jpg' }     
-    ];
-
-    var mingjiProducts = [
-      { id: 'M1', name: '【名記】綜合口味貢糖包', price: 195, spec: '500g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image8_thumb_600_671.jpg', desc: '熱門特製綜合包！內含 5～6 種傳統經典口味，滿足您對傳統手作貢糖的所有渴望。' },
-      { id: 'M2', name: '【名記】竹葉原味貢糖', price: 195, spec: '400g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image1_thumb_600_638.jpg', desc: '傳統口味貢糖的代表作，帶有淡淡竹葉清香，經典必帶之選。' },
-      { id: 'M4', name: '【名記】素食豬腳貢糖', price: 195, spec: '500g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image4_thumb_600_624.jpg', desc: '外皮Q彈有嚼勁，內餡花生香濃，全素食者亦可安心享用。' },
-      { id: 'M5', name: '【名記】黑金剛芝麻貢糖', price: 195, spec: '500g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image2_thumb_600_604.jpg', desc: '嚴選飽滿黑芝麻與特製花生揉合，芝麻香氣在口中久久留香而不膩。' },
-      { id: 'M6', name: '【名記2000】香酥貢糖', price: 195, spec: '500g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image_thumb_600.jpg', desc: '職人古法千層結構，酥脆層次分明，入口即化。' },
-      { id: 'M7', name: '【名記】軟香貢糖', price: 195, spec: '500g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image6_thumb_600_594.jpg', desc: '金門傳統軟貢糖。花生與芝麻細緻綿密，質地濃郁香醇。' },
-      { id: 'M8', name: '【名記】香脆貢糖', price: 195, spec: '350g', img: 'https://www.minjih.com/archive/image/product1/images/layoutlist/image5_thumb_600_614.jpg', desc: '特別採用減糖配方調製，酥脆過癮且不黏牙。' },
-      { id: 'M9', name: '【名記】花生一口酥', price: 195, spec: '400g', img: 'https://www.minjih.com/archive/image/product1/images/R0001691630px_thumb_630_418.jpg', desc: '精緻小巧一口一個剛剛好，外皮酥脆內餡濃郁。' }
-    ];
-
-    var cundeProducts = [
-      { id: 'T1', name: '【存德中藥行】古傳白胡椒粉', img: 'https://down-tw.img.susercontent.com/file/tw-11134207-7r98t-lnrgkqjmek9pe6.webp' },
-      { id: 'T2', name: '【存德中藥行】古傳黑胡椒粉', img: 'https://down-tw.img.susercontent.com/file/tw-11134207-7r98t-lnrgkqjmek9pe6.webp' },
-      { id: 'T3', name: '【存德中藥行】特製五香粉', img: 'https://down-tw.img.susercontent.com/file/tw-11134207-7r98t-lnrgkqjmek9pe6.webp' },
-      { id: 'T4', name: '【存德中藥行】秘製十三香粉', img: 'https://down-tw.img.susercontent.com/file/tw-11134207-7r98t-lnrgkqjmek9pe6.webp' }
-    ];
-
-    var jinruichengProducts = [
-      { id: 'K1', name: '【金瑞成】香濃花生荖', price: 215, spec: '500g', img: 'https://www.jrcjm.com/upload_file/ljrcdl0932/737/16848567371.jpeg', isBulk: true, desc: '麥芽糖搭配精選研磨花生，口感酥鬆順口不黏牙。' },
-      { id: 'K2', name: '【金瑞成】經典海苔貢糖', price: 195, spec: '500g', img: 'https://www.jrcjm.com/upload_file/ljrcdl0932/458/16679674581.jpg', isBulk: true, desc: '傳統方式將花生摃碎，細心加入天然海苔，鹹甜交織。' },
-      { id: 'K3', name: '【金瑞成】特製肉鬆貢糖', price: 195, spec: '500g', img: 'https://www.jrcjm.com/upload_file/ljrcdl0932/628/16679676281.jpg', isBulk: true, desc: '香酥花生加上特製海苔與肉鬆，層次分明的島嶼鹹香。' },
-      { id: 'K4', name: '【金瑞成】在地高粱軟糖', price: 135, spec: '12入', img: 'https://www.jrcjm.com/upload_file/ljrcdl0932/780/16679677801.jpg', isBulk: false, desc: '嚴選花生結合高粱粉長時間熬煮，富彈性嚼勁。' }
-    ];
-
-    var joanProducts = [
-      { id: 'J1', name: '【喬安牧場】金門限定・高粱牛肉乾', price: 265, spec: '130g', texture: '肉質軟嫩', img: 'https://www.shengzu.com.tw/upload/202003111659081.png', desc: '嚴選牛肩胛里肌部位，肉質軟嫩適中。佐以金門高粱酒特製香料燉烤。', hasFlavors: true, flavors: ['原味', '辣味', '黑胡椒'] },
-      { id: 'J2', name: '【喬安牧場】金門在地・原味高粱牛肉乾', price: 215, spec: '170g', texture: '厚實嚼勁', img: 'https://www.shengzu.com.tw/upload/201902191003411.png', desc: '金門在地牛肉製作，肉質紮實有彈性，油花均勻。', hasFlavors: false },
-      { id: 'J3', name: '【喬安牧場】戰地牛肉乾', price: 295, spec: '130g', texture: '厚實嚼勁', img: 'https://www.shengzu.com.tw/upload/202001151652181.png', desc: '依循古法滷燉入味，再經過慢火烘烤鎖住肉汁香味。', hasFlavors: true, flavors: ['原味', '辣味', '蒜味'] }
-    ];
-
-    function switchShopeeImg(imgId, url, btnElement) {
-      var targetImg = document.getElementById(imgId); if(targetImg) targetImg.src = url;
-      if(btnElement) {
-        var parent = btnElement.parentElement; var thumbs = parent.querySelectorAll('.shopee-thumb-btn');
-        for (var i = 0; i < thumbs.length; i++) { thumbs[i].classList.remove('active'); } btnElement.classList.add('active');
-      }
-    }
-
-    function handleMajiaFlavorChange(selectId, mainImgId, thumbPrefix) {
-      var select = document.getElementById(selectId); var flavor = select.value;
-      var lookupFlavor = (flavor === '中麵' || flavor === '寬麵') ? '原味' : flavor;
-      var target = majiaImages[0];
-      for(var i=0; i<majiaImages.length; i++){ if(majiaImages[i].flavor === lookupFlavor){ target = majiaImages[i]; break; } }
-      var mainImg = document.getElementById(mainImgId); if(mainImg) mainImg.src = target.url;
-      var thumbsContainer = document.getElementById(thumbPrefix + '-thumbs-box');
-      if (thumbsContainer) {
-        var thumbs = thumbsContainer.querySelectorAll('.shopee-thumb-btn');
-        for (var j = 0; j < thumbs.length; j++) { thumbs[j].classList.remove('active'); }
-        var activeThumb = thumbsContainer.querySelector('[data-flavor="' + lookupFlavor + '"]');
-        if(activeThumb) activeThumb.classList.add('active');
-      }
-    }
-
-    function renderFeatured() {
-      var grid = document.getElementById('featured-grid'); if(!grid) return;
-      var featMajiaThumbsHtml = '';
-      for(var i=0; i<4; i++) {
-        var img = majiaImages[i]; var activeClass = (i === 0) ? 'active' : '';
-        featMajiaThumbsHtml += '<button type="button" class="shopee-thumb-btn ' + activeClass + '" data-flavor="' + img.flavor + '" onclick="switchShopeeImg(\'feat-majia-main-img\', \'' + img.url + '\', this)"><img src="' + img.url + '" onerror="imgError(this)"></button>';
-      }
-      grid.innerHTML = '<div class="product-card"><div class="product-img-container"><img src="' + mingjiProducts[0].img + '" onerror="imgError(this)" class="product-img"><span class="tag">經典綜合 500g</span></div>' +
-          '<div class="product-info"><h3 class="product-name">' + mingjiProducts[0].name + '</h3><p class="product-desc">初次訂購必嚐首選，一包集結 5～6 款老鋪純手工風味。</p><div class="product-meta"><span class="product-price">NT$ ' + mingjiProducts[0].price + '</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeCardQty(\'featured-M1\', -1)">-</button><input type="text" class="qty-input" id="qty-featured-M1" value="1" readonly><button type="button" class="qty-btn" onclick="changeCardQty(\'featured-M1\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addToCartFromCard(\'featured-M1\', \'' + mingjiProducts[0].name + '\', ' + mingjiProducts[0].price + ', \'500g大容量包裝\')">加入代購車</button></div></div>' +
-        '<div class="product-card"><div class="product-img-container"><img src="' + majiaImages[0].url + '" onerror="imgError(this)" id="feat-majia-main-img" class="product-img"><span class="tag">五代傳承 360g</span></div>' +
-          '<div class="shopee-thumbs" id="feat-majia-thumbs-box">' + featMajiaThumbsHtml + '</div>' +
-          '<div class="product-info"><h3 class="product-name">【馬家麵線】手工傳統麵線</h3><p class="product-desc">引料羅灣海風與純淨日光自然風乾，麵線柔韌香Q。</p><label class="spec-label">選擇麵體與口味：</label>' +
-          '<select id="feat-ma-flavor" class="spec-select" onchange="handleMajiaFlavorChange(\'feat-ma-flavor\', \'feat-majia-main-img\', \'feat-majia\')">' +
-            '<optgroup label="經典純白"><option value="原味">經典原味 (細麵)</option><option value="中麵">原味中麵 (耐煮)</option><option value="寬麵">原味寬麵 (有勁道)</option></optgroup>' +
-            '<optgroup label="風土滋味"><option value="山藥">養生山藥</option><option value="番茄">自然番茄</option><option value="蔬菜">田園蔬菜</option><option value="紫地瓜">熟成紫地瓜</option><option value="南瓜">金燦南瓜</option><option value="高粱">島嶼高粱</option></optgroup>' +
-          '</select>' +
-          '<div class="product-meta"><span class="product-price">NT$ 285</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeStaticQty(\'feat-ma-qty\', -1)">-</button><input type="text" class="qty-input" id="feat-ma-qty" value="1" readonly><button type="button" class="qty-btn" onclick="changeStaticQty(\'feat-ma-qty\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addMaToCart(\'feat-ma-qty\', \'feat-ma-flavor\')">加入代購車</button></div></div>' +
-        '<div class="product-card"><div class="product-img-container"><img src="' + joanProducts[2].img + '" onerror="imgError(this)" class="product-img"><span class="tag">戰地特色 130g</span></div>' +
-          '<div class="product-info"><h3 class="product-name">' + joanProducts[2].name + '</h3><p class="product-desc">遵循傳統法度慢火慢燉烘烤，酒香與牛肉香氣濃郁。</p><label class="spec-label">選擇口味：</label><select class="spec-select" id="feat-joan-flavor"><option value="原味">原味</option><option value="辣味">辣味</option><option value="蒜味">蒜味</option></select><div class="product-meta"><span class="product-price">NT$ ' + joanProducts[2].price + '</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeCardQty(\'featured-J3\', -1)">-</button><input type="text" class="qty-input" id="qty-featured-J3" value="1" readonly><button type="button" class="qty-btn" onclick="changeCardQty(\'featured-J3\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addJoanToCart(\'' + joanProducts[2].id + '\', \'' + joanProducts[2].name + '\', ' + joanProducts[2].price + ', \'130g\', true, \'feat-joan-flavor\')">加入代購車</button></div></div>';
-    }
-
-    function renderMajiaSection() {
-      var container = document.getElementById('majia-grid'); if(!container) return;
-      var thumbsHtml = '';
-      for(var i=0; i<7; i++) {
-        var img = majiaImages[i]; var activeClass = (i === 0) ? 'active' : '';
-        thumbsHtml += '<button type="button" class="shopee-thumb-btn ' + activeClass + '" data-flavor="' + img.flavor + '" onclick="switchShopeeImg(\'main-majia-img\', \'' + img.url + '\', this)"><img src="' + img.url + '" onerror="imgError(this)"></button>';
-      }
-      container.innerHTML = '<div class="product-card majia-big-card">' +
-          '<div class="majia-left-box">' +
-            '<div class="product-img-container" style="height: 280px;"><img src="' + majiaImages[0].url + '" id="main-majia-img" class="product-img" style="object-fit: contain; background: #f7f5ed;"><span class="tag">一包8束 / 360g</span></div>' +
-            '<div class="shopee-thumbs" id="section-majia-thumbs-box">' + thumbsHtml + '</div>' +
-          '</div>' +
-          '<div class="product-info" style="justify-content: center; padding: 22px;">' +
-            '<h3 class="product-name" style="font-size: 1.15rem;">【馬家麵線】祖傳五代手工傳統麵線</h3>' +
-            '<p class="product-desc">麵線香Q甘醇不鹹。取金門純淨水質與本地日光曝曬風乾，久煮不爛。</p>' +
-            '<label class="spec-label">選擇風味與麵條規格：</label>' +
-            '<select id="main-ma-flavor" class="spec-select" style="margin-bottom: 12px;" onchange="handleMajiaFlavorChange(\'main-ma-flavor\', \'main-majia-img\', \'section-majia\')">' +
-              '<optgroup label="經典純白"><option value="原味">經典原味 (細麵)</option><option value="中麵">原味中麵 (適中嚼感)</option><option value="寬麵">原味寬麵 (厚實勁道)</option></optgroup>' +
-              '<optgroup label="風土滋味"><option value="山藥">養生山藥</option><option value="番茄">鮮甜番茄</option><option value="蔬菜">田園蔬菜</option><option value="紫地瓜">熟成紫地瓜</option><option value="南瓜">金燦南瓜</option><option value="高粱">島嶼高粱</option></optgroup>' +
-            '</select>' +
-            '<div class="product-meta"><span class="product-price" style="font-size: 1.3rem;">NT$ 285</span><div class="qty-control" style="width: 100px;"><button type="button" class="qty-btn" onclick="changeStaticQty(\'main-ma-qty\', -1)">-</button><input type="text" class="qty-input" id="main-ma-qty" value="1" readonly><button type="button" class="qty-btn" onclick="changeStaticQty(\'main-ma-qty\', 1)">+</button></div></div>' +
-            '<button type="button" class="add-to-cart-btn" onclick="addMaToCart(\'main-ma-qty\', \'main-ma-flavor\')">加入代購車</button>' +
-          '</div></div>';
-    }
-
-    function renderMingji() {
-      var grid = document.getElementById('mingji-grid'); if(!grid) return; var html = '';
-      for (var i = 0; i < mingjiProducts.length; i++) { var p = mingjiProducts[i];
-        html += '<div class="product-card"><div class="product-img-container"><img src="' + p.img + '" onerror="imgError(this)" class="product-img"><span class="tag">' + p.spec + '</span></div>' +
-          '<div class="product-info"><h3 class="product-name">' + p.name + '</h3><p class="product-desc">' + p.desc + '</p><div class="product-meta"><span class="product-price">NT$ ' + p.price + '</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', -1)">-</button><input type="text" class="qty-input" id="qty-' + p.id + '" value="1" readonly><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addToCartFromCard(\'' + p.id + '\', \'' + p.name + '\', ' + p.price + ', \'' + p.spec + '\')">加入代購車</button></div></div>';
-      }
-      grid.innerHTML = html;
-    }
-
-    function renderCunde() {
-      var grid = document.getElementById('cunde-grid'); if(!grid) return; var html = '';
-      for (var i = 0; i < cundeProducts.length; i++) { var p = cundeProducts[i];
-        html += '<div class="product-card"><div class="product-img-container"><img src="' + p.img + '" onerror="imgError(this)" class="product-img"><span class="tag">純手作現磨</span></div>' +
-          '<div class="product-info"><h3 class="product-name">' + p.name + '</h3><p class="product-desc">百年老鋪現場親手研磨打包，漢方香料香氣四溢、純正厚實。</p><label class="spec-label">選擇規格：</label><select class="spec-select" id="spec-' + p.id + '" onchange="updateCundePrice(\'' + p.id + '\')"><option value="50g" data-price="65">50克 (NT$ 65)</option><option value="120g" data-price="110">120克 (NT$ 110)</option></select><div class="product-meta"><span class="product-price" id="price-' + p.id + '">NT$ 65</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', -1)">-</button><input type="text" class="qty-input" id="qty-' + p.id + '" value="1" readonly><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addCundeToCart(\'' + p.id + '\', \'' + p.name + '\')">加入代購車</button></div></div>';
-      }
-      grid.innerHTML = html;
-    }
-
-    function updateCundePrice(id) {
-      var select = document.getElementById('spec-' + id); if(!select) return;
-      var price = select.options[select.selectedIndex].getAttribute('data-price');
-      document.getElementById('price-' + id).innerText = 'NT$ ' + price;
-    }
-
-    function renderJinruicheng() {
-      var grid = document.getElementById('jinruicheng-grid'); if(!grid) return; var html = '';
-      for (var i = 0; i < jinruichengProducts.length; i++) { var p = jinruichengProducts[i]; var stamp = p.isBulk ? '<span class="promo-stamp">老店量販包</span>' : '';
-        html += '<div class="product-card"><div class="product-img-container"><img src="' + p.img + '" onerror="imgError(this)" class="product-img"><span class="tag">' + p.spec + '</span></div>' +
-          '<div class="product-info"><h3 class="product-name">' + p.name + '</h3><p class="product-desc">' + p.desc + '</p><div class="product-meta"><span class="product-price">NT$ ' + p.price + '</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', -1)">-</button><input type="text" class="qty-input" id="qty-' + p.id + '" value="1" readonly><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addToCartFromCard(\'' + p.id + '\', \'' + p.name + '\', ' + p.price + ', \'' + p.spec + '\')">加入代購車</button></div></div>';
-      }
-      grid.innerHTML = html;
-    }
-
-    function renderJoan() {
-      var grid = document.getElementById('joan-grid'); if(!grid) return; var html = '';
-      for (var i = 0; i < joanProducts.length; i++) { var p = joanProducts[i]; var flavorHtml = '';
-        if(p.hasFlavors) {
-          flavorHtml += '<label class="spec-label">選擇口味：</label><select class="spec-select" id="flavor-' + p.id + '">';
-          for(var j=0; j<p.flavors.length; j++) { flavorHtml += '<option value="' + p.flavors[j] + '">' + p.flavors[j] + '</option>'; }
-          flavorHtml += '</select>';
-        }
-        html += '<div class="product-card"><div class="product-img-container"><img src="' + p.img + '" onerror="imgError(this)" class="product-img"><span class="tag">' + p.spec + '</span></div>' +
-          '<div class="product-info"><h3 class="product-name">' + p.name + '</h3><p class="product-desc">' + p.desc + '</p>' + flavorHtml + '<div class="product-meta"><span class="product-price">NT$ ' + p.price + '</span><div class="qty-control"><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', -1)">-</button><input type="text" class="qty-input" id="qty-' + p.id + '" value="1" readonly><button type="button" class="qty-btn" onclick="changeCardQty(\'' + p.id + '\', 1)">+</button></div></div><button type="button" class="add-to-cart-btn" onclick="addJoanToCart(\'' + p.id + '\', \'' + p.name + '\', ' + p.price + ', \'' + p.spec + '\', ' + p.hasFlavors + ', \'flavor-' + p.id + '\')">加入代購車</button></div></div>';
-      }
-      grid.innerHTML = html;
-    }
-
-    function changeCardQty(id, change) {
-      var input = document.getElementById('qty-' + id); if(!input) return; var newVal = parseInt(input.value) + change;
-      if(newVal >= 1 && newVal <= 3) { input.value = newVal; } else if (newVal > 3) { alert("每人每款最高限購 3 包。"); }
-    }
-
-    function changeStaticQty(inputId, change) {
-      var input = document.getElementById(inputId); if(!input) return; var newVal = parseInt(input.value) + change;
-      if(newVal >= 1 && newVal <= 3) { input.value = newVal; } else if (newVal > 3) { alert("每人每款最高限購 3 包。"); }
-    }
-
-    // 購物車計算
-    function updateGlobalUI() {
-      var totalItems = 0; 
-      var subtotal = 0;
-      for (var i = 0; i < cart.length; i++) { 
-        totalItems += cart[i].qty;
-        subtotal += cart[i].price * cart[i].qty;
-      }
-
-      if(document.getElementById('globalCartCount')) {
-        document.getElementById('globalCartCount').innerText = totalItems;
-      }
-      if(document.getElementById('floatingCartCount')) {
-        document.getElementById('floatingCartCount').innerText = totalItems;
-      }
-      
-      var cartContainer = document.getElementById('cartItems'); 
-      var openLineBtn = document.getElementById('openLinePopupBtn');
-      if(!cartContainer) return;
-
-      if(cart.length === 0) {
-        cartContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 30px;">代購車空空的，快去挑選金門好物吧！</p>';
-        if(document.getElementById('cartSubtotalText')) document.getElementById('cartSubtotalText').innerText = "NT$ 0";
-        if(document.getElementById('cartShippingText')) document.getElementById('cartShippingText').innerText = "NT$ 0";
-        if(document.getElementById('cartTotalText')) document.getElementById('cartTotalText').innerText = "NT$ 0";
-        if(openLineBtn) openLineBtn.disabled = true; 
-        return;
-      }
-
-      if(openLineBtn) openLineBtn.disabled = false;
-      var html = '';
-      for (var j = 0; j < cart.length; j++) {
-        var item = cart[j];
-        html += '<div class="cart-item"><div class="cart-item-info"><h4>' + item.name + '</h4><p style="font-size:0.78rem; color:var(--text-muted);">' + item.specDetail + '</p><p style="font-size:0.85rem; color:var(--slate-blue); font-weight:500;">NT$ ' + item.price + ' × ' + item.qty + '</p></div>' +
-            '<div class="qty-control" style="width:88px;"><button type="button" class="qty-btn" style="height:26px; width:26px;" onclick="updateCartItemQty(' + j + ', -1)">-</button><input type="text" class="qty-input" style="height:26px; width:30px;" value="' + item.qty + '" readonly><button type="button" class="qty-btn" style="height:26px; width:26px;" onclick="updateCartItemQty(' + j + ', 1)">+</button></div></div>';
-      }
-      cartContainer.innerHTML = html;
-
-      var shippingFee = 0;
-      var shippingText = '';
-      if(subtotal >= 1000) {
-        shippingFee = 0;
-        shippingText = '免運 (滿千優惠)';
-      } else {
-        shippingFee = 60;
-        var diff = 1000 - subtotal;
-        shippingText = 'NT$ 60 (差 $' + diff + ' 免運)';
-      }
-
-      var finalTotal = subtotal + shippingFee;
-
-      if(document.getElementById('cartSubtotalText')) document.getElementById('cartSubtotalText').innerText = 'NT$ ' + subtotal;
-      if(document.getElementById('cartShippingText')) document.getElementById('cartShippingText').innerText = shippingText;
-      if(document.getElementById('cartTotalText')) document.getElementById('cartTotalText').innerText = 'NT$ ' + finalTotal;
-      
-      if(document.getElementById('hiddenCartSubtotal')) document.getElementById('hiddenCartSubtotal').value = 'NT$ ' + subtotal;
-      if(document.getElementById('hiddenCartShipping')) document.getElementById('hiddenCartShipping').value = 'NT$ ' + shippingFee;
-    }
-
-    function pushToCartLogic(uniqueKey, baseItem, qty, specDetail) {
-      var existingIndex = -1; 
-      for (var i = 0; i < cart.length; i++) { 
-        if (cart[i].cartKey === uniqueKey) { existingIndex = i; break; } 
-      }
-      if(existingIndex > -1) {
-        var newQty = cart[existingIndex].qty + qty;
-        if(newQty > 3) { 
-          alert("此商品最多累計限購 3 件，已為您調整為上限 3 件。"); 
-          cart[existingIndex].qty = 3; 
-        } else { 
-          cart[existingIndex].qty = newQty; 
-          alert('已加入購物車！'); 
-        }
-      } else {
-        var finalQty = Math.min(qty, 3);
-        cart.push({ cartKey: uniqueKey, name: baseItem.name, price: baseItem.price, specDetail: specDetail, qty: finalQty });
-        alert('已加入代購車！');
-      }
-      updateGlobalUI();
-    }
-
-    function addToCartFromCard(id, name, price, spec) {
-      var cleanId = id.replace('featured-', ''); var input = document.getElementById('qty-' + id);
-      var qty = input ? parseInt(input.value) : 1; pushToCartLogic(cleanId, {name: name, price: price}, qty, spec);
-    }
-
-    function addMaToCart(qtyId, flavorId) {
-      var qtyInput = document.getElementById(qtyId); var flavorInput = document.getElementById(flavorId);
-      var qty = qtyInput ? parseInt(qtyInput.value) : 1; var flavor = flavorInput ? flavorInput.value : '原味';
-      pushToCartLogic('ma-' + flavor, {name: '【馬家麵線】手工傳統麵線', price: 285}, qty, '360g / 口味: ' + flavor);
-    }
-
-    function addCundeToCart(id, name) {
-      var qtyInput = document.getElementById('qty-' + id); var qty = qtyInput ? parseInt(qtyInput.value) : 1;
-      var select = document.getElementById('spec-' + id); if(!select) return; var spec = select.value;
-      var price = parseInt(select.options[select.selectedIndex].getAttribute('data-price'));
-      pushToCartLogic(id + '-' + spec, {name: name, price: price}, qty, '現場打包 ' + spec);
-    }
-
-    function addJoanToCart(id, name, price, spec, hasFlavors, selectElementId) {
-      var qtyInput = document.getElementById('qty-' + id); var qty = qtyInput ? parseInt(qtyInput.value) : 1;
-      var cleanId = id.replace('featured-', ''); var specDetail = spec; var uniqueKey = cleanId;
-      if(hasFlavors) {
-        var flavorInput = document.getElementById(selectElementId); var flavor = flavorInput ? flavorInput.value : '原味';
-        specDetail = spec + ' / 口味: ' + flavor; uniqueKey = cleanId + '-' + flavor;
-      }
-      pushToCartLogic(uniqueKey, {name: name, price: price}, qty, specDetail);
-    }
-
-    function updateCartItemQty(index, change) {
-      var newQty = cart[index].qty + change;
-      if(newQty <= 0) { cart.splice(index, 1); } else if(newQty > 3) { alert("最高限購 3 包。"); cart[index].qty = 3; } else { cart[index].qty = newQty; }
-      updateGlobalUI();
-    }
-
-    // 兩階段結帳驗證邏輯（手機版防呆提示與聚焦）
-    function handlePreCheckout() {
-      if(cart.length === 0) { 
-        alert("購物車是空的，請先挑選商品！"); 
-        return; 
-      }
-      
-      var contactSelect = document.getElementById('serviceContactSelect');
-      var nameInput = document.getElementById('buyerNameInput');
-      var phoneInput = document.getElementById('buyerPhoneInput');
-      var storeNameInput = document.getElementById('storeNameInput');
-      var storeAddrInput = document.getElementById('storeAddressInput');
-      var cardNumInput = document.getElementById('cardNumInput');
-
-      if(!contactSelect.value) { 
-        alert("請選擇負責的服務窗口！"); 
-        contactSelect.focus();
-        return; 
-      }
-      if(!nameInput.value.trim()) { 
-        alert("請填寫您的訂購姓名！"); 
-        nameInput.focus();
-        return; 
-      }
-      if(!phoneInput.value.trim()) { 
-        alert("請填寫聯絡電話！"); 
-        phoneInput.focus();
-        return; 
-      }
-      if(!storeNameInput.value.trim()) { 
-        alert("請填寫 7-11 門市名稱！"); 
-        storeNameInput.focus();
-        return; 
-      }
-      if(!storeAddrInput.value.trim()) { 
-        alert("請填寫 7-11 門市地址或店號！"); 
-        storeAddrInput.focus();
-        return; 
-      }
-      if(!cardNumInput.value.trim() || cardNumInput.value.trim().length < 5) { 
-        alert("請填寫轉帳帳號末 5 碼以供對帳！"); 
-        cardNumInput.focus();
-        return; 
-      }
-
-      validateLineName();
-      document.getElementById('lineConfirmPopup').classList.add('active');
-    }
-
-    function closeLinePopup() {
-      document.getElementById('lineConfirmPopup').classList.remove('active');
-    }
-
-    function toggleAlreadyFriend() {
-      var isChecked = document.getElementById('alreadyFriendCheck').checked;
-      var joinSection = document.getElementById('lineJoinSection');
-      var hiddenField = document.getElementById('hiddenAlreadyFriend');
-      
-      if(isChecked) {
-        joinSection.style.opacity = '0.35';
-        joinSection.style.pointerEvents = 'none';
-        hiddenField.value = "是 (先前已加)";
-      } else {
-        joinSection.style.opacity = '1';
-        joinSection.style.pointerEvents = 'auto';
-        hiddenField.value = "否 (本次加入)";
-      }
-      validateLineName();
-    }
-
-    function validateLineName() {
-      var val = document.getElementById('popupLineNameInput').value.trim();
-      var finalBtn = document.getElementById('finalSubmitBtn');
-      finalBtn.disabled = (val.length === 0);
-    }
-
-    function executeRealSubmit() {
-      var lineName = document.getElementById('popupLineNameInput').value.trim();
-      if(!lineName) {
-        alert("請務必填寫您的 LINE 顯示名稱！");
-        return;
-      }
-
-      document.getElementById('hiddenLineName').value = lineName;
-
-      var lines = [];
-      for (var i = 0; i < cart.length; i++) { 
-        var item = cart[i]; 
-        lines.push('[品項' + (i+1) + '] ' + item.name + ' | 規格: ' + item.specDetail + ' | 數量: ' + item.qty + '包 | 單價: NT$' + item.price); 
-      }
-      document.getElementById('hiddenCartDetails').value = lines.join('\n');
-      document.getElementById('hiddenCartTotal').value = document.getElementById('cartTotalText').innerText;
-
-      document.getElementById('finalSubmitBtn').innerText = "訂單送出中，請稍候...";
-      document.getElementById('finalSubmitBtn').disabled = true;
-      document.getElementById('shopeeCheckoutForm').submit();
-    }
-
-    function setupEventListeners() {
-      var openMenu = document.getElementById('openMenu'); 
-      var closeMenu = document.getElementById('closeMenu'); 
-      var sideMenu = document.getElementById('sideMenu');
-      var openCart = document.getElementById('openCart'); 
-      var floatingCartBtn = document.getElementById('floatingCartBtn');
-      var closeCart = document.getElementById('closeCart'); 
-      var cartSidebar = document.getElementById('cartSidebar');
-      var overlay = document.getElementById('overlay'); 
-      
-      if(!openMenu || !closeMenu || !sideMenu || !openCart || !closeCart || !cartSidebar || !overlay) return;
-
-      openMenu.onclick = function() { sideMenu.classList.add('active'); overlay.classList.add('active'); };
-      closeMenu.onclick = function() { sideMenu.classList.remove('active'); overlay.classList.remove('active'); };
-      
-      openCart.onclick = function() { cartSidebar.classList.add('active'); overlay.classList.add('active'); };
-      if(floatingCartBtn) {
-        floatingCartBtn.onclick = function() { cartSidebar.classList.add('active'); overlay.classList.add('active'); };
-      }
-
-      closeCart.onclick = function() { cartSidebar.classList.remove('active'); overlay.classList.remove('active'); };
-      overlay.onclick = function() { 
-        sideMenu.classList.remove('active'); 
-        cartSidebar.classList.remove('active'); 
-        overlay.classList.remove('active'); 
-      };
-      
-      var sideLinks = document.querySelectorAll('.side-menu ul li a');
-      for (var i = 0; i < sideLinks.length; i++) {
-        sideLinks[i].addEventListener('click', function() { sideMenu.classList.remove('active'); overlay.classList.remove('active'); });
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-      try {
-        renderFeatured(); 
-        renderMingji(); 
-        renderMajiaSection(); 
-        renderCunde(); 
-        renderJinruicheng(); 
-        renderJoan(); 
-        setupEventListeners(); 
-        updateGlobalUI();
-        
-        setTimeout(function() {
-          document.getElementById('noticePopup').classList.add('active');
-        }, 400);
-      } catch (error) { console.error("啟動機制錯誤:", error); }
-    });
-  </script>
-</body>
-</html>
+/* ---------- 頁面切換 ---------- */
+function switchPage(id) {
+  var s = document.querySelectorAll('.page-section');
+  for (var i = 0; i < s.length; i++) s[i].classList.remove('active');
+  $('main-hero-area').style.display = (id === 'home-page') ? 'block' : 'none';
+  var t = $(id); if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+function imgError(img) {
+  img.onerror = null;
+  img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="120" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23fdf9ee"/><text x="50%25" y="50%25" font-size="9" text-anchor="middle" fill="%23778585">浯島海風・選物</text>
